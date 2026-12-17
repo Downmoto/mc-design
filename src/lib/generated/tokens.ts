@@ -1,22 +1,24 @@
 // Generated from tokens/tokens.json. Do not edit directly.
 export const foundationTokens = {
-  "brand-dark": "#050507",
-  "brand-dark-surface": "#1C1A20",
-  "brand-dark-neutral": "#2D2D2D",
-  "brand-light": "#E8E1D2",
-  "brand-light-surface": "#F3EBDD",
-  "colour-surface-base-light": "#FFFDF8",
-  "colour-surface-low-light": "#F3EBDD",
-  "colour-surface-default-light": "#E8E1D2",
-  "colour-surface-high-light": "#D8CFBF",
-  "colour-surface-highest-light": "#C7BCA9",
-  "colour-surface-base-dark": "#050507",
-  "colour-surface-low-dark": "#111015",
-  "colour-surface-default-dark": "#1C1A20",
-  "colour-surface-high-dark": "#29272E",
-  "colour-surface-highest-dark": "#36333C",
-  "brand-warm-muted": "#B8AE9D",
-  "brand-cool-muted": "#8C8791",
+  "colour-grey-100": "#f8f9fa",
+  "colour-grey-200": "#e9ecef",
+  "colour-grey-300": "#dee2e6",
+  "colour-grey-400": "#ced4da",
+  "colour-grey-500": "#adb5bd",
+  "colour-grey-600": "#6c757d",
+  "colour-grey-700": "#495057",
+  "colour-grey-800": "#343a40",
+  "colour-grey-900": "#212529",
+  "colour-surface-base-light": "#f8f9fa",
+  "colour-surface-low-light": "#e9ecef",
+  "colour-surface-default-light": "#dee2e6",
+  "colour-surface-high-light": "#d6dbe0",
+  "colour-surface-highest-light": "#ced4da",
+  "colour-surface-base-dark": "#212529",
+  "colour-surface-low-dark": "#2b3035",
+  "colour-surface-default-dark": "#343a40",
+  "colour-surface-high-dark": "#3f454c",
+  "colour-surface-highest-dark": "#495057",
   "colour-consumer-website-primary-light": "#2F6892",
   "colour-consumer-website-primary-dark": "#4E8BB7",
   "colour-consumer-dithertool-primary-light": "#506A4B",
@@ -26,12 +28,12 @@ export const foundationTokens = {
   "colour-consumer-website-supporting-pale-blue": "#D3DAE0",
   "colour-consumer-website-resource-primary-light": "#1547D2",
   "colour-consumer-website-resource-primary-dark": "#6D98FF",
-  "status-success-light": "#215C38",
-  "status-success-dark": "#7FC99A",
-  "status-warning-light": "#6B4A00",
-  "status-warning-dark": "#E5B968",
-  "status-danger-light": "#8F2525",
-  "status-danger-dark": "#E08383",
+  "status-success-light": "#174b2c",
+  "status-success-dark": "#9ce6b7",
+  "status-warning-light": "#583d00",
+  "status-warning-dark": "#ffd58a",
+  "status-danger-light": "#801c1c",
+  "status-danger-dark": "#ffb4b4",
   "font-family-manufacturing-consent": "'Manufacturing Consent', serif",
   "font-family-space-mono": "'Space Mono', monospace",
   "font-family-roboto": "Roboto, sans-serif",
@@ -95,23 +97,16 @@ export const foundationTokens = {
   "border-width-default": "1px",
   "border-width-emphasised": "2px",
   "radius-0": "0",
-  "radius-1": "8px",
-  "radius-2": "16px",
-  "radius-3": "24px",
-  "shadow-1": "0 2px 8px rgb(0 0 0 / 24%)",
-  "shadow-2": "0 8px 24px rgb(0 0 0 / 32%)",
-  "shadow-3": "0 16px 48px rgb(0 0 0 / 40%)",
+  "radius-1": "6px",
+  "radius-2": "10px",
+  "radius-3": "14px",
   "brightness-interactive-hover": 1.15,
-  "opacity-focus-shadow": "75%",
   "opacity-disabled": "50%",
-  "opacity-control-rest": "8%",
   "opacity-control-hover": "14%",
-  "opacity-control-focus": "18%",
   "opacity-control-stepper": "10%",
   "opacity-control-stepper-hover": "20%",
   "opacity-status-subtle": "12%",
   "opacity-status-emphasised": "24%",
-  "opacity-menu-separator": "50%",
   "opacity-menu-item-hover": "15%",
   "opacity-dialog-backdrop": "75%",
   "layer-base": 0,
@@ -126,7 +121,12 @@ export const foundationTokens = {
   "motion-duration-large": "240ms",
   "motion-duration-processing": "800ms",
   "motion-duration-progress": "1600ms",
-  "motion-distance-entrance": "8px"
+  "motion-distance-entrance": "8px",
+  "font-size-section": "1.25rem",
+  "colour-ink-dark": "#000000",
+  "colour-ink-light": "#ffffff",
+  "opacity-feedback-tint": "7%",
+  "colour-grey-choice-dark": "#9ba3ab"
 } as const;
 
 export const semanticTokens = {
@@ -139,13 +139,13 @@ export const semanticTokens = {
     "typography-brand-heading-size": "3rem",
     "typography-brand-heading-weight": 700,
     "typography-brand-heading-line-height": 1.1,
-    "typography-page-title-family": "'Space Mono', monospace",
+    "typography-page-title-family": "Roboto, sans-serif",
     "typography-page-title-size": "2rem",
     "typography-page-title-weight": 700,
     "typography-page-title-line-height": 1.2,
-    "typography-section-title-family": "'Manufacturing Consent', serif",
-    "typography-section-title-size": "2rem",
-    "typography-section-title-weight": 400,
+    "typography-section-title-family": "Roboto, sans-serif",
+    "typography-section-title-size": "1.25rem",
+    "typography-section-title-weight": 700,
     "typography-section-title-line-height": 1.2,
     "typography-body-family": "Roboto, sans-serif",
     "typography-body-size": "1rem",
@@ -165,85 +165,54 @@ export const semanticTokens = {
     "typography-code-line-height": 1.5
   },
   "light": {
-    "colour-background": "#FFFDF8",
-    "colour-backdrop": "#050507",
-    "colour-surface-base": "#FFFDF8",
-    "colour-surface-low": "#F3EBDD",
-    "colour-surface": "#E8E1D2",
-    "colour-surface-high": "#D8CFBF",
-    "colour-surface-highest": "#C7BCA9",
-    "colour-text-primary": "#050507",
-    "colour-text-secondary": "#2D2D2D",
-    "colour-border": "#2D2D2D",
-    "colour-interactive": "#050507",
-    "colour-success": "#215C38",
-    "colour-warning": "#6B4A00",
-    "colour-danger": "#8F2525"
+    "colour-background": "#f8f9fa",
+    "colour-backdrop": "#212529",
+    "colour-surface-base": "#f8f9fa",
+    "colour-surface-low": "#e9ecef",
+    "colour-surface": "#dee2e6",
+    "colour-surface-high": "#d6dbe0",
+    "colour-surface-highest": "#ced4da",
+    "colour-text-primary": "#212529",
+    "colour-text-secondary": "#495057",
+    "colour-on-interactive": "#f8f9fa",
+    "colour-interactive": "#212529",
+    "colour-success": "#174b2c",
+    "colour-warning": "#583d00",
+    "colour-danger": "#801c1c",
+    "colour-track": "#6c757d",
+    "colour-field": "#ced4da",
+    "colour-field-inset": "#f8f9fa",
+    "colour-ink-strong": "#000000",
+    "colour-choice-rest": "#6c757d"
   },
   "dark": {
-    "colour-background": "#050507",
-    "colour-backdrop": "#050507",
-    "colour-surface-base": "#050507",
-    "colour-surface-low": "#111015",
-    "colour-surface": "#1C1A20",
-    "colour-surface-high": "#29272E",
-    "colour-surface-highest": "#36333C",
-    "colour-text-primary": "#E8E1D2",
-    "colour-text-secondary": "#B8AE9D",
-    "colour-border": "#8C8791",
-    "colour-interactive": "#E8E1D2",
-    "colour-success": "#7FC99A",
-    "colour-warning": "#E5B968",
-    "colour-danger": "#E08383"
-  }
-} as const;
-
-export const consumerRegistry = {
-  "website": {
-    "name": "memorycore.dev",
-    "reserved": false,
-    "primaryTokens": {
-      "light": "colour-consumer-website-primary-light",
-      "dark": "colour-consumer-website-primary-dark"
-    },
-    "values": {
-      "light": "#2F6892",
-      "dark": "#4E8BB7"
-    }
-  },
-  "dithertool": {
-    "name": "DitherTool",
-    "reserved": false,
-    "primaryTokens": {
-      "light": "colour-consumer-dithertool-primary-light",
-      "dark": "colour-consumer-dithertool-primary-dark"
-    },
-    "values": {
-      "light": "#506A4B",
-      "dark": "#728E6D"
-    }
-  },
-  "aetheltool": {
-    "name": "AethelTool",
-    "reserved": false,
-    "primaryTokens": {
-      "light": "colour-consumer-aetheltool-primary-light",
-      "dark": "colour-consumer-aetheltool-primary-dark"
-    },
-    "values": {
-      "light": "#775591",
-      "dark": "#9676AE"
-    }
+    "colour-background": "#212529",
+    "colour-backdrop": "#212529",
+    "colour-surface-base": "#212529",
+    "colour-surface-low": "#2b3035",
+    "colour-surface": "#343a40",
+    "colour-surface-high": "#3f454c",
+    "colour-surface-highest": "#495057",
+    "colour-text-primary": "#f8f9fa",
+    "colour-text-secondary": "#dee2e6",
+    "colour-on-interactive": "#212529",
+    "colour-interactive": "#f8f9fa",
+    "colour-success": "#9ce6b7",
+    "colour-warning": "#ffd58a",
+    "colour-danger": "#ffb4b4",
+    "colour-track": "#adb5bd",
+    "colour-field": "#495057",
+    "colour-field-inset": "#212529",
+    "colour-ink-strong": "#ffffff",
+    "colour-choice-rest": "#9ba3ab"
   }
 } as const;
 
 export const tokens = {
   foundation: foundationTokens,
   semantic: semanticTokens,
-  consumerRegistry,
 } as const;
 
 export type FoundationTokenName = keyof typeof foundationTokens;
 export type GlobalSemanticTokenName = keyof typeof semanticTokens.global;
 export type ThemeTokenName = keyof typeof semanticTokens.light;
-export type ConsumerId = keyof typeof consumerRegistry;

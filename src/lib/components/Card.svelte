@@ -1,23 +1,24 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { CardProps } from './card.types.js';
 
   let {
     children,
     class: className = '',
-    consumer,
+    accent,
     orientation = 'vertical',
     ...attributes
   }: CardProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
 </script>
 
 <article
   {...attributes}
   class={`mc-card ${className}`.trim()}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-orientation={orientation}
 >
   {#if children}{@render children()}{/if}
@@ -44,7 +45,6 @@
     margin: var(--mc-space-4);
     background: var(--mc-colour-surface-highest);
     border-radius: var(--mc-radius-1);
-    box-shadow: var(--mc-shadow-1);
   }
 
   .mc-card[data-orientation='horizontal'] {

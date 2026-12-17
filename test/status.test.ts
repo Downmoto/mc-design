@@ -20,9 +20,9 @@ describe('Status', () => {
     );
   });
 
-  it('supports tone, size, consumer mapping, and native attributes', () => {
+  it('supports tone, size, accent colour, and native attributes', () => {
     const { getByRole } = render(StatusExample, {
-      consumer: 'website',
+      accent: '#6366f1',
       size: 'compact',
       tone: 'success',
     });
@@ -30,7 +30,7 @@ describe('Status', () => {
 
     expect(status).toHaveClass('custom-status');
     expect(status).toHaveAttribute('data-example', 'availability');
-    expect(status).toHaveAttribute('data-mc-product', 'website');
+    expect(status).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
     expect(status).toHaveAttribute('data-size', 'compact');
     expect(status).toHaveAttribute('data-tone', 'success');
   });

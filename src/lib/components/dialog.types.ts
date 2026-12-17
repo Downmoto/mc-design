@@ -1,8 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLDialogAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type DialogSize = 'large' | 'medium' | 'small';
 
 type NativeDialogAttributes = Omit<
@@ -13,7 +11,7 @@ type NativeDialogAttributes = Omit<
 export type DialogProps = NativeDialogAttributes & {
   children?: Snippet;
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   description?: string;
   dismissible?: boolean;
   footer?: Snippet;

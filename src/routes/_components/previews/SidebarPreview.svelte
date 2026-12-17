@@ -10,6 +10,7 @@
     SidebarMenuItem,
     SidebarMenuLink,
     SidebarProvider,
+    SidebarTrigger,
   } from '#lib/index.js';
 </script>
 
@@ -17,6 +18,7 @@
 {#snippet libraryIcon()}<StackIcon />{/snippet}
 
 <SidebarProvider class="sidebar-preview">
+  <SidebarTrigger />
   <Sidebar label="Preview navigation" collapsible="none">
     <SidebarContent>
       <SidebarGroup label="Workspace">
@@ -44,7 +46,18 @@
 
 <style>
   :global(.sidebar-preview) {
-    inline-size: var(--mc-size-sidebar-navigation);
+    max-inline-size: var(--mc-size-sidebar-navigation);
     block-size: calc(var(--mc-size-control-large) * 3);
+  }
+  :global(.sidebar-preview:not([data-mobile]) > .mc-sidebar-trigger) {
+    display: none;
+  }
+  :global(.sidebar-preview[data-mobile]) {
+    align-items: center;
+    justify-content: center;
+    block-size: auto;
+  }
+  :global(.sidebar-preview > aside.mc-sidebar) {
+    --mc-sidebar-width: 100%;
   }
 </style>

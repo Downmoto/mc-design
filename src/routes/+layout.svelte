@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { afterNavigate } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import {
     Button,
-    Consumer,
+    Accent,
     Scrollbar,
     Select,
     Sidebar,
@@ -15,26 +16,21 @@
     SidebarMenuLink,
     SidebarProvider,
     SidebarTrigger,
-    consumerRegistry,
     initialiseTheme,
     setTheme,
     themes,
-    type ConsumerId,
     type Theme,
   } from '#lib/index.js';
+  import AccentField from './_components/AccentField.svelte';
+  import { isHexColour } from '#lib/accent-context.svelte.js';
   import { onMount } from 'svelte';
   import type { LayoutProps } from './$types';
   import { catalogue } from './_components/catalogue.js';
   import '#lib/styles.css';
   import './app.css';
 
-  const consumerStorageKey = 'mc-workbench-consumer';
+  const accentStorageKey = 'mc-workbench-accent';
   const sidebarCategoriesStorageKey = 'mc-workbench-sidebar-categories';
-  const consumers = Object.entries(consumerRegistry) as [
-    ConsumerId,
-    (typeof consumerRegistry)[ConsumerId],
-  ][];
-  type WorkbenchConsumer = ConsumerId | '';
   const categories = [...new Set(catalogue.map((entry) => entry.category))];
   type CatalogueCategory = (typeof categories)[number];
   const initialCategory = catalogue.find(
@@ -46,7 +42,7 @@
 
   let { children }: LayoutProps = $props();
   let theme = $state<Theme>('dark');
-  let consumer = $state<WorkbenchConsumer>('');
+  let accent = $state<string>('');
   let openCategories = $state(
     Object.fromEntries(
       categories.map((category) => [category, category === initialCategory]),
@@ -54,10 +50,24 @@
   );
   let sidebarCategoriesReady = $state(false);
 
+  let main: HTMLElement;
+
+  afterNavigate(({ from, to, type }) => {
+    if (
+      type === 'popstate' ||
+      !from ||
+      !to ||
+      to.url.hash ||
+      from.url.pathname === to.url.pathname
+    )
+      return;
+    // The inset owns the workbench scroll position independently of the window.
+    main.parentElement?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  });
+
   onMount(() => {
-    document.documentElement.removeAttribute('data-mc-product');
     theme = initialiseTheme();
-    consumer = readConsumer();
+    accent = readAccent();
 
     const storedCategories = readOpenCategories();
     if (storedCategories) {
@@ -75,26 +85,24 @@
     );
   });
 
-  function readConsumer(): WorkbenchConsumer {
+  function readAccent(): string {
     try {
-      const stored = localStorage.getItem(consumerStorageKey);
-      if (stored && stored in consumerRegistry) return stored as ConsumerId;
+      const stored = localStorage.getItem(accentStorageKey);
+      return stored && isHexColour(stored) ? stored : '';
     } catch {
-      // The default mapping remains available when storage is unavailable.
+      return '';
     }
-
-    return '';
   }
 
-  function storeConsumer(value: WorkbenchConsumer): void {
+  function storeAccent(value: string): void {
     try {
       if (value) {
-        localStorage.setItem(consumerStorageKey, value);
+        localStorage.setItem(accentStorageKey, value);
       } else {
-        localStorage.removeItem(consumerStorageKey);
+        localStorage.removeItem(accentStorageKey);
       }
     } catch {
-      // Applying the consumer still works when storage is unavailable.
+      // Applying the accent still works when storage is unavailable.
     }
   }
 
@@ -128,12 +136,6 @@
     setTheme(theme);
   }
 
-  function selectConsumer(event: Event): void {
-    consumer = (event.currentTarget as HTMLSelectElement)
-      .value as WorkbenchConsumer;
-    storeConsumer(consumer);
-  }
-
   function componentHref(route: (typeof catalogue)[number]['route']): string {
     return `${resolveCatalogueRoute(route)}/`;
   }
@@ -147,6 +149,13 @@
           current={page.route.id === '/' ? 'page' : undefined}
           href={resolve('/')}
           label="Overview"
+        />
+      </SidebarMenuItem>
+      <SidebarMenuItem>
+        <SidebarMenuLink
+          current={page.route.id === '/app' ? 'page' : undefined}
+          href={`${resolve('/app')}/`}
+          label="App"
         />
       </SidebarMenuItem>
     </SidebarMenu>
@@ -202,19 +211,7 @@
           {/each}
         </Select>
 
-        <Select
-          class="global-control"
-          label="Consumer"
-          size="compact"
-          value={consumer}
-          onchange={selectConsumer}
-        >
-          <option value="" selected={consumer === ''}>Default</option>
-          {#each consumers as [id, details]}
-            <option value={id} selected={consumer === id}>{details.name}</option
-            >
-          {/each}
-        </Select>
+        <AccentField compact bind:value={accent} onchange={storeAccent} />
       </div>
     </header>
 
@@ -230,14 +227,8 @@
       </Sidebar>
 
       <SidebarInset class="workbench-content">
-        <main id="main-content" tabindex="-1">
-          {#if consumer}
-            <Consumer {consumer}>
-              {@render children()}
-            </Consumer>
-          {:else}
-            {@render children()}
-          {/if}
+        <main bind:this={main} id="main-content" tabindex="-1">
+          <Accent {accent}>{@render children()}</Accent>
         </main>
       </SidebarInset>
     </div>

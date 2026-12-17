@@ -1,7 +1,7 @@
 <script lang="ts">
   import { flushSync } from 'svelte';
 
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { MenuController } from './menu-context.js';
   import type {
     MenuButtonTriggerProps,
@@ -17,7 +17,7 @@
     align = 'start',
     children,
     class: className = '',
-    consumer,
+    accent,
     disabled = false,
     id,
     label,
@@ -28,8 +28,7 @@
     ...attributes
   }: MenuProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let baseId = $derived(id ?? `${generatedId}-menu`);
   let triggerId = $derived(`${baseId}-trigger`);
   let contentId = $derived(`${baseId}-content`);
@@ -156,7 +155,9 @@
   class={`mc-menu ${className}`.trim()}
   id={baseId}
   data-disabled={disabled || undefined}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-mode={mode}
   data-size={size}
 >
@@ -173,7 +174,7 @@
     id={contentId}
     {label}
     labelledby={triggerId}
-    consumer={resolvedConsumer}
+    accent={resolvedAccent.hex}
     {size}
     getTrigger={getTriggerElement}
     {getPosition}

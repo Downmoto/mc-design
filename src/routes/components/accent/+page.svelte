@@ -6,34 +6,23 @@
     CardContent,
     CardHero,
     Button,
-    Consumer,
-    Select,
+    Accent,
     Typography,
-    consumerRegistry,
-    type ConsumerId,
   } from '#lib/index.js';
+  import AccentField from '../../_components/AccentField.svelte';
   import ComponentHeader from '../../_components/ComponentHeader.svelte';
 
-  const consumers = Object.entries(consumerRegistry) as [
-    ConsumerId,
-    (typeof consumerRegistry)[ConsumerId],
-  ][];
-
-  let consumer = $state<ConsumerId>('website');
-
-  function selectConsumer(event: Event): void {
-    consumer = (event.currentTarget as HTMLSelectElement).value as ConsumerId;
-  }
+  let accent = $state('#6366f1');
 </script>
 
 <svelte:head>
-  <title>Consumer · MemoryCore component library</title>
+  <title>Accent · MemoryCore component library</title>
 </svelte:head>
 
 <ComponentHeader
   category="Configuration"
-  title="Consumer"
-  description="Provides one registered consumer theme to every nested library component without adding a wrapper element"
+  title="Accent"
+  description="Provides a hex accent to every nested library component without adding a wrapper element"
 />
 
 <section
@@ -47,7 +36,7 @@
 
   <Card class="playground" orientation="horizontal">
     <CardHero class="playground__preview">
-      <Consumer {consumer}>
+      <Accent {accent}>
         <div class="preview-actions">
           <Button appearance="link" href="#main-content">
             About MemoryCore
@@ -57,16 +46,12 @@
             <PlusIcon />
           </Button>
         </div>
-      </Consumer>
+      </Accent>
     </CardHero>
 
     <CardContent class="playground__controls">
       <form class="control-panel" onsubmit={(event) => event.preventDefault()}>
-        <Select label="Consumer" value={consumer} onchange={selectConsumer}>
-          {#each consumers as [id, details]}
-            <option value={id}>{details.name}</option>
-          {/each}
-        </Select>
+        <AccentField bind:value={accent} />
       </form>
     </CardContent>
   </Card>
@@ -85,21 +70,23 @@
     <div>
       <Typography variant="h3">Usage</Typography>
       <Typography variant="list">
-        <li>Wrap a product region once when its components share a consumer</li>
-        <li>Use a component consumer prop for a local override</li>
-        <li>
-          Nest providers when an interface contains multiple product regions
-        </li>
+        <li>Wrap a product region once when its components share an accent</li>
+        <li>Use a component accent prop for a local override</li>
+        <li>Nest providers when an interface contains multiple accents</li>
         <li>Omit both APIs for the neutral default</li>
       </Typography>
     </div>
     <div>
       <Typography variant="h3">Behaviour</Typography>
       <Typography variant="list">
+        <li>
+          Warns in the console when text contrast falls below 4.5:1 and keeps
+          the supplied colour
+        </li>
         <li>Renders its children without an additional element</li>
-        <li>Provides the consumer through Svelte context</li>
+        <li>Provides the accent through Svelte context</li>
         <li>Allows the nearest provider to replace an outer provider</li>
-        <li>Allows a component prop to replace the inherited consumer</li>
+        <li>Allows a component prop to replace the inherited accent</li>
       </Typography>
     </div>
   </div>
@@ -118,7 +105,7 @@
   <div
     class="table-scroll"
     role="region"
-    aria-label="Consumer API table"
+    aria-label="Accent API table"
     tabindex="0"
   >
     <table>
@@ -133,11 +120,11 @@
       <tbody>
         <tr>
           <th scope="row"
-            ><Typography variant="inline-code">consumer</Typography></th
+            ><Typography variant="inline-code">accent</Typography></th
           >
-          <td><Typography variant="inline-code">ConsumerId</Typography></td>
+          <td><Typography variant="inline-code">string</Typography></td>
           <td>Required</td>
-          <td>Sets the inherited consumer</td>
+          <td>Sets the inherited accent</td>
         </tr>
         <tr>
           <th scope="row"
@@ -156,6 +143,9 @@
   .preview-actions {
     display: flex;
     align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
     gap: var(--mc-space-2);
   }
 </style>

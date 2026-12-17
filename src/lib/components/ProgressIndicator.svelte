@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { ProgressIndicatorProps } from './progress-indicator.types.js';
 
   const generatedId = $props.id();
 
   let {
     class: className = '',
-    consumer,
+    accent,
     id,
     label,
     max = 100,
@@ -16,8 +16,7 @@
     ...attributes
   }: ProgressIndicatorProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let controlId = $derived(id ?? `${generatedId}-control`);
   let percentage = $derived(
     value === undefined || max <= 0
@@ -29,7 +28,9 @@
 <div
   class={`mc-progress ${className}`.trim()}
   data-indeterminate={value === undefined ? true : undefined}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
 >
   <div class="mc-progress__heading">

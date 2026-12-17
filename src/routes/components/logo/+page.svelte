@@ -13,7 +13,7 @@
   import ComponentHeader from '../../_components/ComponentHeader.svelte';
 
   let alt = $state('MemoryCore');
-  let appearance = $state<LogoAppearance>('default');
+  let appearance = $state<LogoAppearance>('auto');
   let variant = $state<LogoVariant>('wordmark-full');
 </script>
 
@@ -51,6 +51,7 @@
           <option value="wordmark-full">MemoryCore wordmark</option>
         </Select>
         <Select label="Appearance" bind:value={appearance}>
+          <option value="auto">Automatic</option>
           <option value="default">Default</option>
           <option value="inverse">Inverse</option>
         </Select>
@@ -130,8 +131,8 @@
             ><Typography variant="inline-code">appearance</Typography></th
           >
           <td><Typography variant="inline-code">LogoAppearance</Typography></td>
-          <td><Typography variant="inline-code">'default'</Typography></td>
-          <td>Chooses the standard or inverse artwork</td>
+          <td><Typography variant="inline-code">'auto'</Typography></td>
+          <td>Follows the theme or uses an explicit appearance</td>
         </tr>
         <tr>
           <th scope="row"><Typography variant="inline-code">alt</Typography></th

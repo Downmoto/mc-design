@@ -1,8 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLInputAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type TextInputSize = 'compact' | 'standard';
 export type TextInputType =
   'email' | 'password' | 'search' | 'tel' | 'text' | 'url';
@@ -14,7 +12,7 @@ type NativeInputAttributes = Omit<
 
 export type TextInputProps = NativeInputAttributes & {
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   description?: string;
   error?: string;
   label: string;

@@ -196,18 +196,18 @@ describe('Menu', () => {
     expect(getByTestId('open')).toHaveTextContent('false');
   });
 
-  it('supports compact sizing and consumer mapping', () => {
+  it('supports compact sizing and accent colour', () => {
     const { container } = render(MenuExample, {
-      consumer: 'website',
+      accent: '#6366f1',
       size: 'compact',
     });
     const menu = container.querySelector('.mc-menu');
     const content = container.querySelector('.mc-menu__content');
 
     expect(menu).toHaveAttribute('data-size', 'compact');
-    expect(menu).toHaveAttribute('data-mc-product', 'website');
+    expect(menu).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
     expect(content).toHaveAttribute('data-size', 'compact');
-    expect(content).toHaveAttribute('data-mc-product', 'website');
+    expect(content).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
   });
 
   it('has no automatically detectable accessibility violations', async () => {

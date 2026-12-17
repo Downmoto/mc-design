@@ -4,7 +4,7 @@
     HTMLButtonAttributes,
   } from 'svelte/elements';
 
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { ButtonProps } from './button.types.js';
   import Spinner from './internal/Spinner.svelte';
 
@@ -12,7 +12,7 @@
     appearance = 'primary',
     children,
     class: className = '',
-    consumer,
+    accent,
     disabled = false,
     href,
     leadingIcon,
@@ -26,8 +26,7 @@
     ...attributes
   }: ButtonProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let isIcon = $derived(
     size === 'icon-compact' || size === 'icon' || size === 'icon-large',
   );
@@ -93,7 +92,9 @@
     data-appearance={appearance}
     data-disabled={disabled || undefined}
     data-loading={loading || undefined}
-    data-mc-product={resolvedConsumer}
+    {@attach resolvedAccent.attach}
+    style:--mc-colour-interactive={resolvedAccent.hex}
+    style:--mc-colour-on-interactive={resolvedAccent.foreground}
     data-size={size}
     href={unavailable ? undefined : href}
     aria-busy={loading || undefined}
@@ -110,7 +111,9 @@
     class={`mc-button ${className}`.trim()}
     data-appearance={appearance}
     data-loading={loading || undefined}
-    data-mc-product={resolvedConsumer}
+    {@attach resolvedAccent.attach}
+    style:--mc-colour-interactive={resolvedAccent.hex}
+    style:--mc-colour-on-interactive={resolvedAccent.foreground}
     data-size={size}
     {disabled}
     {role}
@@ -152,8 +155,7 @@
     transition:
       color var(--mc-motion-duration-direct) var(--mc-motion-easing-default),
       background-color var(--mc-motion-duration-direct)
-        var(--mc-motion-easing-default),
-      filter var(--mc-motion-duration-direct) var(--mc-motion-easing-default);
+        var(--mc-motion-easing-default);
   }
 
   .mc-button[data-size='compact'],
@@ -185,19 +187,23 @@
   }
 
   .mc-button[data-appearance='secondary'] {
-    color: var(--mc-colour-interactive);
-    background: var(--mc-colour-surface-low);
+    color: var(--mc-colour-text-primary);
+    background: var(--mc-colour-surface-high);
   }
 
   .mc-button[data-appearance='ghost'] {
-    color: var(--mc-colour-interactive);
+    color: var(--mc-colour-text-primary);
     background: transparent;
   }
 
   .mc-button[data-appearance='primary']:hover:not(:disabled):not(
       [aria-disabled='true']
     ) {
-    filter: brightness(var(--mc-brightness-interactive-hover));
+    background: color-mix(
+      in srgb,
+      var(--mc-colour-interactive),
+      var(--mc-colour-on-interactive) var(--mc-opacity-control-hover)
+    );
   }
 
   .mc-button:disabled,
@@ -270,13 +276,9 @@
   }
 
   .mc-button[data-appearance='link']:focus-visible {
-    outline: 0;
-    text-shadow: 0 0 var(--mc-space-2)
-      color-mix(
-        in srgb,
-        var(--mc-colour-interactive) var(--mc-opacity-focus-shadow),
-        transparent
-      );
+    outline: var(--mc-border-width-emphasised) solid
+      var(--mc-colour-text-primary);
+    outline-offset: var(--mc-border-width-emphasised);
   }
 
   .mc-button[data-appearance='link']:active:not([aria-disabled='true']) {
@@ -307,10 +309,6 @@
       background: Highlight;
       border-color: Highlight;
       forced-color-adjust: none;
-    }
-
-    .mc-button[data-appearance='link']:focus-visible {
-      text-shadow: none;
     }
 
     .mc-button:disabled,

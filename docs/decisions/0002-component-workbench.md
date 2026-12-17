@@ -14,12 +14,12 @@ Date: 2026-10-23
 - Publish its static output at `/design/library/` on memorycore.dev
 - Give each component a stable path under `/design/library/components/`
 - Use the production components and generated tokens directly from `src/lib`
-- Keep theme and registered consumer controls available on every page
+- Keep theme and hex accent controls available on every page
 - Use persistent component navigation on large screens and a native disclosure on
   smaller screens
 - Keep component pages focused on a playground, variants, states, and guidance
 - Place API and token mappings in a collapsed reference section
-- Keep consumer-colour previews global instead of repeating comparison matrices
+- Keep accent previews global instead of repeating comparison matrices
   on every component page
 - Keep the workbench outside the `@memorycore/design` package exports
 

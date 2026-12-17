@@ -8,17 +8,16 @@
     MenuRadioItem,
     MenuSeparator,
     MenuSubmenu,
-    type ConsumerId,
     type MenuSize,
   } from '../../src/lib/index.js';
 
   interface Props {
-    consumer?: ConsumerId;
+    accent?: string;
     disabled?: boolean;
     size?: MenuSize;
   }
 
-  let { consumer, disabled = false, size = 'standard' }: Props = $props();
+  let { accent, disabled = false, size = 'standard' }: Props = $props();
 
   let open = $state(false);
   let showGrid = $state(false);
@@ -27,7 +26,7 @@
   let contextAction = $state('none');
 </script>
 
-<Menu bind:open {consumer} {disabled} {size}>
+<Menu bind:open {accent} {disabled} {size}>
   {#snippet trigger(props)}
     <button {...props} type="button">Actions</button>
   {/snippet}

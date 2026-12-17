@@ -84,9 +84,9 @@ describe('Tooltip', () => {
     expect(trigger).toHaveFocus();
   });
 
-  it('supports controlled state, consumer mapping, and native attributes', () => {
+  it('supports controlled state, accent colour, and native attributes', () => {
     const { container, getByRole } = render(TooltipExample, {
-      consumer: 'website',
+      accent: '#6366f1',
       initialOpen: true,
       size: 'compact',
     });
@@ -106,7 +106,9 @@ describe('Tooltip', () => {
       'id',
       'example-tooltip-content',
     );
-    expect(getByRole('tooltip')).toHaveAttribute('data-mc-product', 'website');
+    expect(getByRole('tooltip')).toHaveStyle({
+      '--mc-colour-interactive': '#6366f1',
+    });
     expect(getByRole('tooltip')).toHaveAttribute('data-size', 'compact');
   });
 

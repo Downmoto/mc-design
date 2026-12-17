@@ -1,8 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLSelectAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type SelectSize = 'compact' | 'standard';
 
 type NativeSelectAttributes = Omit<
@@ -13,7 +11,7 @@ type NativeSelectAttributes = Omit<
 export type SelectProps = NativeSelectAttributes & {
   children: Snippet;
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   description?: string;
   error?: string;
   label: string;

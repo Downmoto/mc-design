@@ -2,10 +2,10 @@
   import { Button, Dialog, type DialogProps } from '#lib/index.js';
 
   let {
-    consumer,
+    accent,
     dismissible = true,
     size = 'medium',
-  }: Pick<DialogProps, 'consumer' | 'dismissible' | 'size'> = $props();
+  }: Pick<DialogProps, 'accent' | 'dismissible' | 'size'> = $props();
 
   let open = $state(false);
   let closeCount = $state(0);
@@ -21,7 +21,7 @@
 <Dialog
   class="custom-dialog"
   data-example="preview"
-  {consumer}
+  {accent}
   description="Review the details before continuing."
   {dismissible}
   {footer}

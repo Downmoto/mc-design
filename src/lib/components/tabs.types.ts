@@ -1,8 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type TabsSize = 'compact' | 'standard';
 
 export interface TabItem {
@@ -19,7 +17,7 @@ type NativeDivAttributes = Omit<
 export type TabsProps = NativeDivAttributes & {
   children: Snippet<[value: string]>;
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   label: string;
   size?: TabsSize;
   tabs: TabItem[];

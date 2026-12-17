@@ -343,8 +343,6 @@
     align-items: center;
     gap: var(--mc-space-2);
     padding: var(--mc-space-3);
-    border-block-end: var(--mc-border-width-default) solid
-      var(--mc-colour-border);
   }
 
   .sidebar-sample__content {

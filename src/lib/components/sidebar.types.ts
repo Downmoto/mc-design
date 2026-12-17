@@ -47,6 +47,7 @@ export type SidebarProviderProps = NativeDivAttributes & {
 };
 
 export type SidebarProps = NativeAsideAttributes & {
+  accent?: string;
   children: Snippet;
   class?: string;
   collapsible?: SidebarCollapsible;

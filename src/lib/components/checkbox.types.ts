@@ -1,7 +1,5 @@
 import type { HTMLInputAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type CheckboxSize = 'compact' | 'standard';
 
 type NativeCheckboxAttributes = Omit<
@@ -12,7 +10,7 @@ type NativeCheckboxAttributes = Omit<
 export type CheckboxProps = NativeCheckboxAttributes & {
   checked?: boolean;
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   error?: string;
   indeterminate?: boolean;
   label: string;

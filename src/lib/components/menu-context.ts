@@ -1,6 +1,5 @@
 import { getContext, setContext } from 'svelte';
 
-import type { ConsumerId } from '../generated/tokens.js';
 import type { MenuSize } from './menu.types.js';
 
 export interface RegisteredSubmenu {
@@ -12,7 +11,7 @@ export interface MenuController {
   close: (restoreFocus?: boolean) => void;
   closeSubmenus: (except?: HTMLElement) => void;
   closeTree: (restoreFocus?: boolean) => void;
-  consumer?: ConsumerId;
+  accent?: string;
   focusItem: (edge: 'first' | 'last') => void;
   registerSubmenu: (submenu: RegisteredSubmenu) => () => void;
   size: MenuSize;

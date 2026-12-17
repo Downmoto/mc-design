@@ -7,23 +7,25 @@ Generated from `tokens/tokens.json`. Edit the source and run
 
 | Token | CSS property | Value | Purpose |
 |---|---|---|---|
-| `brand-dark` | `--mc-brand-dark` | `#050507` | Default dark background |
-| `brand-dark-surface` | `--mc-brand-dark-surface` | `#1C1A20` | Secondary dark surface |
-| `brand-dark-neutral` | `--mc-brand-dark-neutral` | `#2D2D2D` | Neutral dark surface |
-| `brand-light` | `--mc-brand-light` | `#E8E1D2` | Default light foreground |
-| `brand-light-surface` | `--mc-brand-light-surface` | `#F3EBDD` | Alternate light background |
-| `colour-surface-base-light` | `--mc-colour-surface-base-light` | `#FFFDF8` | Light theme base surface |
-| `colour-surface-low-light` | `--mc-colour-surface-low-light` | `{brand-light-surface}` | Light theme low surface |
-| `colour-surface-default-light` | `--mc-colour-surface-default-light` | `{brand-light}` | Light theme default surface |
-| `colour-surface-high-light` | `--mc-colour-surface-high-light` | `#D8CFBF` | Light theme high surface |
-| `colour-surface-highest-light` | `--mc-colour-surface-highest-light` | `#C7BCA9` | Light theme highest surface |
-| `colour-surface-base-dark` | `--mc-colour-surface-base-dark` | `{brand-dark}` | Dark theme base surface |
-| `colour-surface-low-dark` | `--mc-colour-surface-low-dark` | `#111015` | Dark theme low surface |
-| `colour-surface-default-dark` | `--mc-colour-surface-default-dark` | `{brand-dark-surface}` | Dark theme default surface |
-| `colour-surface-high-dark` | `--mc-colour-surface-high-dark` | `#29272E` | Dark theme high surface |
-| `colour-surface-highest-dark` | `--mc-colour-surface-highest-dark` | `#36333C` | Dark theme highest surface |
-| `brand-warm-muted` | `--mc-brand-warm-muted` | `#B8AE9D` | Muted warm foreground |
-| `brand-cool-muted` | `--mc-brand-cool-muted` | `#8C8791` | Muted cool foreground or accent |
+| `colour-grey-100` | `--mc-colour-grey-100` | `#f8f9fa` | Neutral palette |
+| `colour-grey-200` | `--mc-colour-grey-200` | `#e9ecef` | Neutral palette |
+| `colour-grey-300` | `--mc-colour-grey-300` | `#dee2e6` | Neutral palette |
+| `colour-grey-400` | `--mc-colour-grey-400` | `#ced4da` | Neutral palette |
+| `colour-grey-500` | `--mc-colour-grey-500` | `#adb5bd` | Neutral palette |
+| `colour-grey-600` | `--mc-colour-grey-600` | `#6c757d` | Neutral palette |
+| `colour-grey-700` | `--mc-colour-grey-700` | `#495057` | Neutral palette |
+| `colour-grey-800` | `--mc-colour-grey-800` | `#343a40` | Neutral palette |
+| `colour-grey-900` | `--mc-colour-grey-900` | `#212529` | Neutral palette |
+| `colour-surface-base-light` | `--mc-colour-surface-base-light` | `{colour-grey-100}` | Light theme base surface |
+| `colour-surface-low-light` | `--mc-colour-surface-low-light` | `{colour-grey-200}` | Light theme low surface |
+| `colour-surface-default-light` | `--mc-colour-surface-default-light` | `{colour-grey-300}` | Light theme default surface |
+| `colour-surface-high-light` | `--mc-colour-surface-high-light` | `#d6dbe0` | Light theme high surface |
+| `colour-surface-highest-light` | `--mc-colour-surface-highest-light` | `{colour-grey-400}` | Light theme highest surface |
+| `colour-surface-base-dark` | `--mc-colour-surface-base-dark` | `{colour-grey-900}` | Dark theme base surface |
+| `colour-surface-low-dark` | `--mc-colour-surface-low-dark` | `#2b3035` | Dark theme low surface |
+| `colour-surface-default-dark` | `--mc-colour-surface-default-dark` | `{colour-grey-800}` | Dark theme default surface |
+| `colour-surface-high-dark` | `--mc-colour-surface-high-dark` | `#3f454c` | Dark theme high surface |
+| `colour-surface-highest-dark` | `--mc-colour-surface-highest-dark` | `{colour-grey-700}` | Dark theme highest surface |
 | `colour-consumer-website-primary-light` | `--mc-colour-consumer-website-primary-light` | `#2F6892` | Website primary in the light theme |
 | `colour-consumer-website-primary-dark` | `--mc-colour-consumer-website-primary-dark` | `#4E8BB7` | Website primary in the dark theme |
 | `colour-consumer-dithertool-primary-light` | `--mc-colour-consumer-dithertool-primary-light` | `#506A4B` | DitherTool primary in the light theme |
@@ -33,12 +35,12 @@ Generated from `tokens/tokens.json`. Edit the source and run
 | `colour-consumer-website-supporting-pale-blue` | `--mc-colour-consumer-website-supporting-pale-blue` | `#D3DAE0` | Website supporting field and high-contrast content on dark backgrounds |
 | `colour-consumer-website-resource-primary-light` | `--mc-colour-consumer-website-resource-primary-light` | `#1547D2` | Resource context primary in the light theme |
 | `colour-consumer-website-resource-primary-dark` | `--mc-colour-consumer-website-resource-primary-dark` | `#6D98FF` | Resource context primary in the dark theme |
-| `status-success-light` | `--mc-status-success-light` | `#215C38` | Success foreground on light surfaces |
-| `status-success-dark` | `--mc-status-success-dark` | `#7FC99A` | Success foreground on dark surfaces |
-| `status-warning-light` | `--mc-status-warning-light` | `#6B4A00` | Warning foreground on light surfaces |
-| `status-warning-dark` | `--mc-status-warning-dark` | `#E5B968` | Warning foreground on dark surfaces |
-| `status-danger-light` | `--mc-status-danger-light` | `#8F2525` | Danger foreground on light surfaces |
-| `status-danger-dark` | `--mc-status-danger-dark` | `#E08383` | Danger foreground on dark surfaces |
+| `status-success-light` | `--mc-status-success-light` | `#174b2c` | Success foreground on light surfaces |
+| `status-success-dark` | `--mc-status-success-dark` | `#9ce6b7` | Success foreground on dark surfaces |
+| `status-warning-light` | `--mc-status-warning-light` | `#583d00` | Warning foreground on light surfaces |
+| `status-warning-dark` | `--mc-status-warning-dark` | `#ffd58a` | Warning foreground on dark surfaces |
+| `status-danger-light` | `--mc-status-danger-light` | `#801c1c` | Danger foreground on light surfaces |
+| `status-danger-dark` | `--mc-status-danger-dark` | `#ffb4b4` | Danger foreground on dark surfaces |
 | `font-family-manufacturing-consent` | `--mc-font-family-manufacturing-consent` | `'Manufacturing Consent', serif` | Display typeface |
 | `font-family-space-mono` | `--mc-font-family-space-mono` | `'Space Mono', monospace` | Brand heading, code, and data typeface |
 | `font-family-roboto` | `--mc-font-family-roboto` | `Roboto, sans-serif` | Interface and body typeface |
@@ -102,23 +104,16 @@ Generated from `tokens/tokens.json`. Edit the source and run
 | `border-width-default` | `--mc-border-width-default` | `1px` | Default meaningful boundary |
 | `border-width-emphasised` | `--mc-border-width-emphasised` | `2px` | Selected, emphasised, and focus-visible boundary |
 | `radius-0` | `--mc-radius-0` | `0` | Internal geometric details and canvas content |
-| `radius-1` | `--mc-radius-1` | `8px` | Controls and compact containers |
-| `radius-2` | `--mc-radius-2` | `16px` | Panels, cards, menus, and popovers |
-| `radius-3` | `--mc-radius-3` | `24px` | Dialogs and large framing containers |
-| `shadow-1` | `--mc-shadow-1` | `0 2px 8px rgb(0 0 0 / 24%)` | Slightly raised controls and local overlays |
-| `shadow-2` | `--mc-shadow-2` | `0 8px 24px rgb(0 0 0 / 32%)` | Menus, popovers, and elevated panels |
-| `shadow-3` | `--mc-shadow-3` | `0 16px 48px rgb(0 0 0 / 40%)` | Dialogs and major temporary surfaces |
+| `radius-1` | `--mc-radius-1` | `6px` | Controls and compact containers |
+| `radius-2` | `--mc-radius-2` | `10px` | Panels, cards, menus, and popovers |
+| `radius-3` | `--mc-radius-3` | `14px` | Dialogs and large framing containers |
 | `brightness-interactive-hover` | `--mc-brightness-interactive-hover` | `1.15` | Interactive control hover brightness multiplier |
-| `opacity-focus-shadow` | `--mc-opacity-focus-shadow` | `75%` | Focus shadow colour opacity |
 | `opacity-disabled` | `--mc-opacity-disabled` | `50%` | Disabled control and content opacity |
-| `opacity-control-rest` | `--mc-opacity-control-rest` | `8%` | Resting control background tint |
 | `opacity-control-hover` | `--mc-opacity-control-hover` | `14%` | Hovered control background tint |
-| `opacity-control-focus` | `--mc-opacity-control-focus` | `18%` | Focused control background tint |
 | `opacity-control-stepper` | `--mc-opacity-control-stepper` | `10%` | Numeric input stepper background tint |
 | `opacity-control-stepper-hover` | `--mc-opacity-control-stepper-hover` | `20%` | Hovered numeric input stepper background tint |
 | `opacity-status-subtle` | `--mc-opacity-status-subtle` | `12%` | Subtle status background tint |
 | `opacity-status-emphasised` | `--mc-opacity-status-emphasised` | `24%` | Emphasised status background tint |
-| `opacity-menu-separator` | `--mc-opacity-menu-separator` | `50%` | Menu separator opacity |
 | `opacity-menu-item-hover` | `--mc-opacity-menu-item-hover` | `15%` | Menu item hover background opacity |
 | `opacity-dialog-backdrop` | `--mc-opacity-dialog-backdrop` | `75%` | Modal backdrop opacity |
 | `layer-base` | `--mc-layer-base` | `0` | Normal document flow |
@@ -134,6 +129,11 @@ Generated from `tokens/tokens.json`. Edit the source and run
 | `motion-duration-processing` | `--mc-motion-duration-processing` | `800ms` | Indeterminate processing loop |
 | `motion-duration-progress` | `--mc-motion-duration-progress` | `1600ms` | Indeterminate progress travel |
 | `motion-distance-entrance` | `--mc-motion-distance-entrance` | `8px` | Maximum entrance translation |
+| `font-size-section` | `--mc-font-size-section` | `1.25rem` | Interface section headings |
+| `colour-ink-dark` | `--mc-colour-ink-dark` | `#000000` | High-contrast dark ink |
+| `colour-ink-light` | `--mc-colour-ink-light` | `#ffffff` | High-contrast light ink |
+| `opacity-feedback-tint` | `--mc-opacity-feedback-tint` | `7%` | Subtle status surface tint |
+| `colour-grey-choice-dark` | `--mc-colour-grey-choice-dark` | `#9ba3ab` | Muted neutral between grey 500 and 600 |
 
 ## Global semantic tokens
 
@@ -147,13 +147,13 @@ Generated from `tokens/tokens.json`. Edit the source and run
 | `typography-brand-heading-size` | `--mc-typography-brand-heading-size` | `{font-size-5}` | Brand heading size |
 | `typography-brand-heading-weight` | `--mc-typography-brand-heading-weight` | `{font-weight-bold}` | Brand heading weight |
 | `typography-brand-heading-line-height` | `--mc-typography-brand-heading-line-height` | `{line-height-2}` | Brand heading line height |
-| `typography-page-title-family` | `--mc-typography-page-title-family` | `{font-family-space-mono}` | Page title family |
+| `typography-page-title-family` | `--mc-typography-page-title-family` | `{font-family-roboto}` | Page title family |
 | `typography-page-title-size` | `--mc-typography-page-title-size` | `{font-size-4}` | Page title size |
 | `typography-page-title-weight` | `--mc-typography-page-title-weight` | `{font-weight-bold}` | Page title weight |
 | `typography-page-title-line-height` | `--mc-typography-page-title-line-height` | `{line-height-3}` | Page title line height |
-| `typography-section-title-family` | `--mc-typography-section-title-family` | `{font-family-manufacturing-consent}` | Section title family |
-| `typography-section-title-size` | `--mc-typography-section-title-size` | `{font-size-4}` | Section title size |
-| `typography-section-title-weight` | `--mc-typography-section-title-weight` | `{font-weight-regular}` | Section title weight |
+| `typography-section-title-family` | `--mc-typography-section-title-family` | `{font-family-roboto}` | Section title family |
+| `typography-section-title-size` | `--mc-typography-section-title-size` | `{font-size-section}` | Section title size |
+| `typography-section-title-weight` | `--mc-typography-section-title-weight` | `{font-weight-bold}` | Section title weight |
 | `typography-section-title-line-height` | `--mc-typography-section-title-line-height` | `{line-height-3}` | Section title line height |
 | `typography-body-family` | `--mc-typography-body-family` | `{font-family-roboto}` | Body family |
 | `typography-body-size` | `--mc-typography-body-size` | `{font-size-3}` | Body size |
@@ -177,108 +177,132 @@ Generated from `tokens/tokens.json`. Edit the source and run
 | Token | CSS property | Value | Purpose |
 |---|---|---|---|
 | `colour-background` | `--mc-colour-background` | `{colour-surface-base-light}` | Root background |
-| `colour-backdrop` | `--mc-colour-backdrop` | `{brand-dark}` | Modal backdrop colour |
+| `colour-backdrop` | `--mc-colour-backdrop` | `{colour-grey-900}` | Modal backdrop colour |
 | `colour-surface-base` | `--mc-colour-surface-base` | `{colour-surface-base-light}` | Base surface |
 | `colour-surface-low` | `--mc-colour-surface-low` | `{colour-surface-low-light}` | Low surface |
-| `colour-surface` | `--mc-colour-surface` | `{colour-surface-default-light}` | Panels, cards, menus, and grouped regions |
-| `colour-surface-high` | `--mc-colour-surface-high` | `{colour-surface-high-light}` | High surface |
-| `colour-surface-highest` | `--mc-colour-surface-highest` | `{colour-surface-highest-light}` | Highest surface |
-| `colour-text-primary` | `--mc-colour-text-primary` | `{brand-dark}` | Primary text and neutral icons |
-| `colour-text-secondary` | `--mc-colour-text-secondary` | `{brand-dark-neutral}` | Supporting text and neutral icons |
-| `colour-border` | `--mc-colour-border` | `{brand-dark-neutral}` | Meaningful boundaries and separators |
-| `colour-interactive` | `--mc-colour-interactive` | `{brand-dark}` | Links, active controls, focus, and selected states |
+| `colour-surface` | `--mc-colour-surface` | `{colour-surface-default-light}` | Panels, cards, and grouped regions |
+| `colour-surface-high` | `--mc-colour-surface-high` | `{colour-surface-high-light}` | Fields and raised controls |
+| `colour-surface-highest` | `--mc-colour-surface-highest` | `{colour-surface-highest-light}` | Overlays and focused fields |
+| `colour-text-primary` | `--mc-colour-text-primary` | `{colour-grey-900}` | Primary text and neutral icons |
+| `colour-text-secondary` | `--mc-colour-text-secondary` | `{colour-grey-700}` | Supporting text and neutral icons |
+| `colour-on-interactive` | `--mc-colour-on-interactive` | `{colour-surface-base-light}` | Text and icons on interactive fills |
+| `colour-interactive` | `--mc-colour-interactive` | `{colour-grey-900}` | Default interactive foreground and action fill |
 | `colour-success` | `--mc-colour-success` | `{status-success-light}` | Successful or valid state |
 | `colour-warning` | `--mc-colour-warning` | `{status-warning-light}` | Caution or required attention |
 | `colour-danger` | `--mc-colour-danger` | `{status-danger-light}` | Errors, destructive actions, or critical failure |
+| `colour-track` | `--mc-colour-track` | `{colour-grey-600}` | Unselected controls and tracks |
+| `colour-field` | `--mc-colour-field` | `{colour-surface-highest-light}` | Editable fields on the page |
+| `colour-field-inset` | `--mc-colour-field-inset` | `{colour-surface-base-light}` | Recessed fields on panels |
+| `colour-ink-strong` | `--mc-colour-ink-strong` | `{colour-ink-dark}` | Maximum contrast text on custom fills |
+| `colour-choice-rest` | `--mc-colour-choice-rest` | `{colour-grey-600}` | Unchecked checkbox and radio controls |
 
 ## Dark theme
 
 | Token | CSS property | Value | Purpose |
 |---|---|---|---|
 | `colour-background` | `--mc-colour-background` | `{colour-surface-base-dark}` | Root background |
-| `colour-backdrop` | `--mc-colour-backdrop` | `{brand-dark}` | Modal backdrop colour |
+| `colour-backdrop` | `--mc-colour-backdrop` | `{colour-grey-900}` | Modal backdrop colour |
 | `colour-surface-base` | `--mc-colour-surface-base` | `{colour-surface-base-dark}` | Base surface |
 | `colour-surface-low` | `--mc-colour-surface-low` | `{colour-surface-low-dark}` | Low surface |
-| `colour-surface` | `--mc-colour-surface` | `{colour-surface-default-dark}` | Panels, cards, menus, and grouped regions |
-| `colour-surface-high` | `--mc-colour-surface-high` | `{colour-surface-high-dark}` | High surface |
-| `colour-surface-highest` | `--mc-colour-surface-highest` | `{colour-surface-highest-dark}` | Highest surface |
-| `colour-text-primary` | `--mc-colour-text-primary` | `{brand-light}` | Primary text and neutral icons |
-| `colour-text-secondary` | `--mc-colour-text-secondary` | `{brand-warm-muted}` | Supporting text and neutral icons |
-| `colour-border` | `--mc-colour-border` | `{brand-cool-muted}` | Meaningful boundaries and separators |
-| `colour-interactive` | `--mc-colour-interactive` | `{brand-light}` | Links, active controls, focus, and selected states |
+| `colour-surface` | `--mc-colour-surface` | `{colour-surface-default-dark}` | Panels, cards, and grouped regions |
+| `colour-surface-high` | `--mc-colour-surface-high` | `{colour-surface-high-dark}` | Fields and raised controls |
+| `colour-surface-highest` | `--mc-colour-surface-highest` | `{colour-surface-highest-dark}` | Overlays and focused fields |
+| `colour-text-primary` | `--mc-colour-text-primary` | `{colour-grey-100}` | Primary text and neutral icons |
+| `colour-text-secondary` | `--mc-colour-text-secondary` | `{colour-grey-300}` | Supporting text and neutral icons |
+| `colour-on-interactive` | `--mc-colour-on-interactive` | `{colour-surface-base-dark}` | Text and icons on interactive fills |
+| `colour-interactive` | `--mc-colour-interactive` | `{colour-grey-100}` | Default interactive foreground and action fill |
 | `colour-success` | `--mc-colour-success` | `{status-success-dark}` | Successful or valid state |
 | `colour-warning` | `--mc-colour-warning` | `{status-warning-dark}` | Caution or required attention |
 | `colour-danger` | `--mc-colour-danger` | `{status-danger-dark}` | Errors, destructive actions, or critical failure |
-
-## Consumer primary override
-
-The neutral primary-text pair is the default mapping for
-`--mc-colour-interactive`. Registered active consumers map both
-`--mc-product-primary` and `--mc-colour-interactive` for each theme. Library
-components apply packaged mappings through their `consumer` prop or an
-inherited `Consumer` provider. Token-only integrations may use
-`data-mc-product` within the element that sets `data-mc-theme`.
-
-## Consumer registry
-
-Reserved identifiers are registry metadata. They have no values, fallbacks, or
-generated CSS properties.
-
-| Identifier | Consumer | Status | Theme | Primary token |
-|---|---|---|---|---|
-| `website` | memorycore.dev | Active | light | `colour-consumer-website-primary-light` |
-| `website` | memorycore.dev | Active | dark | `colour-consumer-website-primary-dark` |
-| `dithertool` | DitherTool | Active | light | `colour-consumer-dithertool-primary-light` |
-| `dithertool` | DitherTool | Active | dark | `colour-consumer-dithertool-primary-dark` |
-| `aetheltool` | AethelTool | Active | light | `colour-consumer-aetheltool-primary-light` |
-| `aetheltool` | AethelTool | Active | dark | `colour-consumer-aetheltool-primary-dark` |
-
-## Consumer primary contrast verification
-
-| Consumer | Theme | Foreground | Background | Actual | Required |
-|---|---|---|---|---:|---:|
-| `website` | light | `colour-consumer-website-primary-light` | `colour-background` | 5.88:1 | 4.5:1 |
-| `website` | light | `colour-consumer-website-primary-light` | `colour-surface` | 4.59:1 | 4.5:1 |
-| `website` | dark | `colour-consumer-website-primary-dark` | `colour-background` | 5.53:1 | 4.5:1 |
-| `website` | dark | `colour-consumer-website-primary-dark` | `colour-surface` | 4.68:1 | 4.5:1 |
-| `dithertool` | light | `colour-consumer-dithertool-primary-light` | `colour-background` | 5.89:1 | 4.5:1 |
-| `dithertool` | light | `colour-consumer-dithertool-primary-light` | `colour-surface` | 4.60:1 | 4.5:1 |
-| `dithertool` | dark | `colour-consumer-dithertool-primary-dark` | `colour-background` | 5.63:1 | 4.5:1 |
-| `dithertool` | dark | `colour-consumer-dithertool-primary-dark` | `colour-surface` | 4.77:1 | 4.5:1 |
-| `aetheltool` | light | `colour-consumer-aetheltool-primary-light` | `colour-background` | 5.91:1 | 4.5:1 |
-| `aetheltool` | light | `colour-consumer-aetheltool-primary-light` | `colour-surface` | 4.62:1 | 4.5:1 |
-| `aetheltool` | dark | `colour-consumer-aetheltool-primary-dark` | `colour-background` | 5.33:1 | 4.5:1 |
-| `aetheltool` | dark | `colour-consumer-aetheltool-primary-dark` | `colour-surface` | 4.52:1 | 4.5:1 |
+| `colour-track` | `--mc-colour-track` | `{colour-grey-500}` | Unselected controls and tracks |
+| `colour-field` | `--mc-colour-field` | `{colour-surface-highest-dark}` | Editable fields on the page |
+| `colour-field-inset` | `--mc-colour-field-inset` | `{colour-surface-base-dark}` | Recessed fields on panels |
+| `colour-ink-strong` | `--mc-colour-ink-strong` | `{colour-ink-light}` | Maximum contrast text on custom fills |
+| `colour-choice-rest` | `--mc-colour-choice-rest` | `{colour-grey-choice-dark}` | Unchecked checkbox and radio controls |
 
 ## Contrast verification
 
 | Theme | Foreground | Background | Actual | Required |
 |---|---|---|---:|---:|
-| light | `colour-text-primary` | `colour-background` | 20.03:1 | 4.5:1 |
-| light | `colour-text-primary` | `colour-surface` | 15.64:1 | 4.5:1 |
-| light | `colour-text-secondary` | `colour-background` | 13.55:1 | 4.5:1 |
-| light | `colour-text-secondary` | `colour-surface` | 10.58:1 | 4.5:1 |
-| light | `colour-interactive` | `colour-background` | 20.03:1 | 4.5:1 |
-| light | `colour-interactive` | `colour-surface` | 15.64:1 | 4.5:1 |
-| light | `colour-border` | `colour-background` | 13.55:1 | 3:1 |
-| light | `colour-border` | `colour-surface` | 10.58:1 | 3:1 |
-| light | `colour-success` | `colour-background` | 7.79:1 | 4.5:1 |
-| light | `colour-success` | `colour-surface` | 6.08:1 | 4.5:1 |
-| light | `colour-warning` | `colour-background` | 7.93:1 | 4.5:1 |
-| light | `colour-warning` | `colour-surface` | 6.19:1 | 4.5:1 |
-| light | `colour-danger` | `colour-background` | 8.40:1 | 4.5:1 |
-| light | `colour-danger` | `colour-surface` | 6.56:1 | 4.5:1 |
-| dark | `colour-text-primary` | `colour-background` | 15.64:1 | 4.5:1 |
-| dark | `colour-text-primary` | `colour-surface` | 13.24:1 | 4.5:1 |
-| dark | `colour-text-secondary` | `colour-background` | 9.29:1 | 4.5:1 |
-| dark | `colour-text-secondary` | `colour-surface` | 7.86:1 | 4.5:1 |
-| dark | `colour-interactive` | `colour-background` | 15.64:1 | 4.5:1 |
-| dark | `colour-interactive` | `colour-surface` | 13.24:1 | 4.5:1 |
-| dark | `colour-border` | `colour-background` | 5.81:1 | 3:1 |
-| dark | `colour-border` | `colour-surface` | 4.92:1 | 3:1 |
-| dark | `colour-success` | `colour-background` | 10.40:1 | 4.5:1 |
-| dark | `colour-success` | `colour-surface` | 8.80:1 | 4.5:1 |
+| light | `colour-text-primary` | `colour-background` | 14.63:1 | 4.5:1 |
+| light | `colour-text-primary` | `colour-surface-low` | 13.01:1 | 4.5:1 |
+| light | `colour-text-primary` | `colour-surface` | 11.85:1 | 4.5:1 |
+| light | `colour-text-primary` | `colour-surface-high` | 11.07:1 | 4.5:1 |
+| light | `colour-text-primary` | `colour-surface-highest` | 10.32:1 | 4.5:1 |
+| light | `colour-text-secondary` | `colour-background` | 7.76:1 | 4.5:1 |
+| light | `colour-text-secondary` | `colour-surface-low` | 6.90:1 | 4.5:1 |
+| light | `colour-text-secondary` | `colour-surface` | 6.28:1 | 4.5:1 |
+| light | `colour-text-secondary` | `colour-surface-high` | 5.87:1 | 4.5:1 |
+| light | `colour-text-secondary` | `colour-surface-highest` | 5.47:1 | 4.5:1 |
+| light | `colour-interactive` | `colour-background` | 14.63:1 | 4.5:1 |
+| light | `colour-interactive` | `colour-surface-low` | 13.01:1 | 4.5:1 |
+| light | `colour-interactive` | `colour-surface` | 11.85:1 | 4.5:1 |
+| light | `colour-interactive` | `colour-surface-high` | 11.07:1 | 4.5:1 |
+| light | `colour-interactive` | `colour-surface-highest` | 10.32:1 | 4.5:1 |
+| light | `colour-success` | `colour-background` | 9.58:1 | 4.5:1 |
+| light | `colour-success` | `colour-surface-low` | 8.52:1 | 4.5:1 |
+| light | `colour-success` | `colour-surface` | 7.76:1 | 4.5:1 |
+| light | `colour-success` | `colour-surface-high` | 7.25:1 | 4.5:1 |
+| light | `colour-success` | `colour-surface-highest` | 6.76:1 | 4.5:1 |
+| light | `colour-warning` | `colour-background` | 9.57:1 | 4.5:1 |
+| light | `colour-warning` | `colour-surface-low` | 8.50:1 | 4.5:1 |
+| light | `colour-warning` | `colour-surface` | 7.74:1 | 4.5:1 |
+| light | `colour-warning` | `colour-surface-high` | 7.24:1 | 4.5:1 |
+| light | `colour-warning` | `colour-surface-highest` | 6.75:1 | 4.5:1 |
+| light | `colour-danger` | `colour-background` | 9.48:1 | 4.5:1 |
+| light | `colour-danger` | `colour-surface-low` | 8.43:1 | 4.5:1 |
+| light | `colour-danger` | `colour-surface` | 7.68:1 | 4.5:1 |
+| light | `colour-danger` | `colour-surface-high` | 7.17:1 | 4.5:1 |
+| light | `colour-danger` | `colour-surface-highest` | 6.69:1 | 4.5:1 |
+| light | `colour-on-interactive` | `colour-interactive` | 14.63:1 | 4.5:1 |
+| light | `colour-track` | `colour-background` | 4.45:1 | 3:1 |
+| light | `colour-track` | `colour-surface-low` | 3.95:1 | 3:1 |
+| light | `colour-track` | `colour-surface` | 3.60:1 | 3:1 |
+| light | `colour-track` | `colour-surface-high` | 3.36:1 | 3:1 |
+| light | `colour-track` | `colour-surface-highest` | 3.14:1 | 3:1 |
+| light | `colour-choice-rest` | `colour-background` | 4.45:1 | 3:1 |
+| light | `colour-choice-rest` | `colour-surface-low` | 3.95:1 | 3:1 |
+| light | `colour-choice-rest` | `colour-surface` | 3.60:1 | 3:1 |
+| light | `colour-choice-rest` | `colour-surface-high` | 3.36:1 | 3:1 |
+| light | `colour-choice-rest` | `colour-surface-highest` | 3.14:1 | 3:1 |
+| dark | `colour-text-primary` | `colour-background` | 14.63:1 | 4.5:1 |
+| dark | `colour-text-primary` | `colour-surface-low` | 12.63:1 | 4.5:1 |
+| dark | `colour-text-primary` | `colour-surface` | 10.91:1 | 4.5:1 |
+| dark | `colour-text-primary` | `colour-surface-high` | 9.19:1 | 4.5:1 |
+| dark | `colour-text-primary` | `colour-surface-highest` | 7.76:1 | 4.5:1 |
+| dark | `colour-text-secondary` | `colour-background` | 11.85:1 | 4.5:1 |
+| dark | `colour-text-secondary` | `colour-surface-low` | 10.23:1 | 4.5:1 |
+| dark | `colour-text-secondary` | `colour-surface` | 8.84:1 | 4.5:1 |
+| dark | `colour-text-secondary` | `colour-surface-high` | 7.44:1 | 4.5:1 |
+| dark | `colour-text-secondary` | `colour-surface-highest` | 6.28:1 | 4.5:1 |
+| dark | `colour-interactive` | `colour-background` | 14.63:1 | 4.5:1 |
+| dark | `colour-interactive` | `colour-surface-low` | 12.63:1 | 4.5:1 |
+| dark | `colour-interactive` | `colour-surface` | 10.91:1 | 4.5:1 |
+| dark | `colour-interactive` | `colour-surface-high` | 9.19:1 | 4.5:1 |
+| dark | `colour-interactive` | `colour-surface-highest` | 7.76:1 | 4.5:1 |
+| dark | `colour-success` | `colour-background` | 10.59:1 | 4.5:1 |
+| dark | `colour-success` | `colour-surface-low` | 9.14:1 | 4.5:1 |
+| dark | `colour-success` | `colour-surface` | 7.90:1 | 4.5:1 |
+| dark | `colour-success` | `colour-surface-high` | 6.65:1 | 4.5:1 |
+| dark | `colour-success` | `colour-surface-highest` | 5.61:1 | 4.5:1 |
 | dark | `colour-warning` | `colour-background` | 11.12:1 | 4.5:1 |
-| dark | `colour-warning` | `colour-surface` | 9.42:1 | 4.5:1 |
-| dark | `colour-danger` | `colour-background` | 7.51:1 | 4.5:1 |
-| dark | `colour-danger` | `colour-surface` | 6.36:1 | 4.5:1 |
+| dark | `colour-warning` | `colour-surface-low` | 9.60:1 | 4.5:1 |
+| dark | `colour-warning` | `colour-surface` | 8.29:1 | 4.5:1 |
+| dark | `colour-warning` | `colour-surface-high` | 6.99:1 | 4.5:1 |
+| dark | `colour-warning` | `colour-surface-highest` | 5.89:1 | 4.5:1 |
+| dark | `colour-danger` | `colour-background` | 9.14:1 | 4.5:1 |
+| dark | `colour-danger` | `colour-surface-low` | 7.89:1 | 4.5:1 |
+| dark | `colour-danger` | `colour-surface` | 6.82:1 | 4.5:1 |
+| dark | `colour-danger` | `colour-surface-high` | 5.74:1 | 4.5:1 |
+| dark | `colour-danger` | `colour-surface-highest` | 4.84:1 | 4.5:1 |
+| dark | `colour-on-interactive` | `colour-interactive` | 14.63:1 | 4.5:1 |
+| dark | `colour-track` | `colour-background` | 7.43:1 | 3:1 |
+| dark | `colour-track` | `colour-surface-low` | 6.42:1 | 3:1 |
+| dark | `colour-track` | `colour-surface` | 5.55:1 | 3:1 |
+| dark | `colour-track` | `colour-surface-high` | 4.67:1 | 3:1 |
+| dark | `colour-track` | `colour-surface-highest` | 3.94:1 | 3:1 |
+| dark | `colour-choice-rest` | `colour-background` | 6.04:1 | 3:1 |
+| dark | `colour-choice-rest` | `colour-surface-low` | 5.21:1 | 3:1 |
+| dark | `colour-choice-rest` | `colour-surface` | 4.50:1 | 3:1 |
+| dark | `colour-choice-rest` | `colour-surface-high` | 3.79:1 | 3:1 |
+| dark | `colour-choice-rest` | `colour-surface-highest` | 3.20:1 | 3:1 |

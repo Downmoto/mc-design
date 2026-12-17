@@ -1,16 +1,12 @@
 <script lang="ts">
-  import {
-    Disclosure,
-    type ConsumerId,
-    type DisclosureSize,
-  } from '../../src/lib/index.js';
+  import { Disclosure, type DisclosureSize } from '../../src/lib/index.js';
 
   let {
-    consumer,
+    accent,
     initialOpen = false,
     size = 'standard',
   }: {
-    consumer?: ConsumerId;
+    accent?: string;
     initialOpen?: boolean;
     size?: DisclosureSize;
   } = $props();
@@ -24,7 +20,7 @@
 
 <Disclosure
   summary="Project details"
-  {consumer}
+  {accent}
   {size}
   bind:open
   class="custom-disclosure"

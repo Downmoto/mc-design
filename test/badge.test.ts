@@ -14,9 +14,9 @@ describe('Badge', () => {
     expect(badge).not.toHaveAttribute('role');
   });
 
-  it('supports tone, size, consumer mapping, icons, and native attributes', () => {
+  it('supports tone, size, accent colour, icons, and native attributes', () => {
     const { container, getByText } = render(BadgeExample, {
-      consumer: 'website',
+      accent: '#6366f1',
       size: 'compact',
       tone: 'success',
       withIcon: true,
@@ -25,7 +25,7 @@ describe('Badge', () => {
 
     expect(badge).toHaveClass('custom-badge');
     expect(badge).toHaveAttribute('data-example', 'release');
-    expect(badge).toHaveAttribute('data-mc-product', 'website');
+    expect(badge).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
     expect(badge).toHaveAttribute('data-size', 'compact');
     expect(badge).toHaveAttribute('data-tone', 'success');
     expect(container.querySelector('.mc-badge__icon svg')).toBeInTheDocument();

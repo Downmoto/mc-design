@@ -148,7 +148,6 @@
     padding: var(--mc-space-3);
     overflow: auto;
     background: var(--mc-colour-background);
-    border: var(--mc-border-width-default) solid var(--mc-colour-border);
     border-radius: var(--mc-radius-1);
   }
 

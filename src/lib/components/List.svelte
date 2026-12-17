@@ -31,9 +31,12 @@
 
   .mc-list[data-variant='divided'] {
     overflow: hidden;
-    gap: var(--mc-border-width-default);
-    background: var(--mc-colour-surface-high);
+
     border-radius: var(--mc-radius-2);
+  }
+
+  .mc-list[data-variant='divided'] > :global(.mc-list-item:nth-child(even)) {
+    background: var(--mc-colour-surface-low);
   }
 
   .mc-list[data-variant='divided'] > :global(.mc-list-item) {

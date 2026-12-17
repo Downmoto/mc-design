@@ -123,7 +123,7 @@
         <li>Use one H1 for the primary page heading</li>
         <li>Keep quotations in Blockquote and code-like text in Inline code</li>
         <li>Keep inline code short enough to wrap within narrow layouts</li>
-        <li>Text and borders use theme-aware semantic colours</li>
+        <li>Text and surfaces use theme-aware semantic colours</li>
       </Typography>
     </div>
   </div>

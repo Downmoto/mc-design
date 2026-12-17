@@ -64,9 +64,9 @@ describe('Tabs', () => {
     expect(getByTestId('value')).toHaveTextContent('overview');
   });
 
-  it('supports compact sizing and consumer mapping', () => {
+  it('supports compact sizing and accent colour', () => {
     const { container } = render(TabsExample, {
-      consumer: 'website',
+      accent: '#6366f1',
       size: 'compact',
     });
     const tabs = container.querySelector('.mc-tabs');
@@ -74,7 +74,7 @@ describe('Tabs', () => {
     expect(tabs).toHaveClass('custom-tabs');
     expect(tabs).toHaveAttribute('data-example', 'project');
     expect(tabs).toHaveAttribute('data-size', 'compact');
-    expect(tabs).toHaveAttribute('data-mc-product', 'website');
+    expect(tabs).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
   });
 
   it('has no automatically detectable accessibility violations', async () => {

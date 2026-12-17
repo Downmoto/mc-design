@@ -23,9 +23,9 @@ describe('Alert', () => {
     expect(getByRole('alert')).toHaveTextContent('Project updated');
   });
 
-  it('supports tone, size, consumer mapping, icons, and native attributes', () => {
+  it('supports tone, size, accent colour, icons, and native attributes', () => {
     const { container, getByText } = render(AlertExample, {
-      consumer: 'website',
+      accent: '#6366f1',
       size: 'compact',
       tone: 'success',
       withIcon: true,
@@ -34,7 +34,7 @@ describe('Alert', () => {
 
     expect(alert).toHaveClass('custom-alert');
     expect(alert).toHaveAttribute('data-example', 'project');
-    expect(alert).toHaveAttribute('data-mc-product', 'website');
+    expect(alert).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
     expect(alert).toHaveAttribute('data-size', 'compact');
     expect(alert).toHaveAttribute('data-tone', 'success');
     expect(container.querySelector('.mc-alert__icon svg')).toBeInTheDocument();

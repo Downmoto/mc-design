@@ -17,8 +17,7 @@ Date: 2026-10-23
   Markdown token reference with a small Node.js script
 - Use `src/routes` for the internal SvelteKit component workbench
 - Add Svelte component diagnostics with the first component
-- Add browser-level and visual-regression tooling when interactive components
-  provide scenarios for those tools to exercise
+- Use Playwright Test with Chromium for workbench visual regression tests
 
 ## Rationale
 
@@ -28,8 +27,8 @@ Ordered token collections allow validation to reject duplicate names, missing
 references, incomplete theme mappings, and inaccessible approved colour pairings
 before consumer files are generated.
 
-Browser automation and visual regression remain deferred until the implemented
-component scenarios justify them.
+The catalogue provides stable examples for screenshot comparisons. Run the
+browser suite separately so package checks can run without Chromium.
 
 ## Consequences
 
@@ -37,6 +36,5 @@ component scenarios justify them.
 - `src/routes` is the SvelteKit workbench surface
 - There is no React compatibility layer
 - Generated files must match `tokens/tokens.json` for checks to pass
-- Registered consumer themes may override `--mc-product-primary` and must
-  verify their own light and dark contrast
+- Hex accents override interactive colours and require contrast checks in both themes
 - Release automation and timing require a later decision

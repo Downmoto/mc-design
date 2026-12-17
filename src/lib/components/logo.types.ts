@@ -1,6 +1,6 @@
 import type { HTMLImgAttributes } from 'svelte/elements';
 
-export type LogoAppearance = 'default' | 'inverse';
+export type LogoAppearance = 'auto' | 'default' | 'inverse';
 export type LogoVariant =
   'mark' | 'mark-bordered' | 'wordmark' | 'wordmark-full';
 

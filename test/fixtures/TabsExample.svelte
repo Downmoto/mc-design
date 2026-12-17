@@ -1,13 +1,8 @@
 <script lang="ts">
-  import {
-    Tabs,
-    type ConsumerId,
-    type TabItem,
-    type TabsSize,
-  } from '../../src/lib/index.js';
+  import { Tabs, type TabItem, type TabsSize } from '../../src/lib/index.js';
 
   let {
-    consumer,
+    accent,
     initialValue = 'overview',
     size = 'standard',
     tabs = [
@@ -16,7 +11,7 @@
       { disabled: true, label: 'Settings', value: 'settings' },
     ],
   }: {
-    consumer?: ConsumerId;
+    accent?: string;
     initialValue?: string;
     size?: TabsSize;
     tabs?: TabItem[];
@@ -33,7 +28,7 @@
   label="Project sections"
   {tabs}
   {size}
-  {consumer}
+  {accent}
   bind:value
   class="custom-tabs"
   data-example="project"

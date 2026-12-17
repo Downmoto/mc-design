@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { AlertProps } from './alert.types.js';
 
   let {
     children,
     class: className = '',
-    consumer,
+    accent,
     leadingIcon,
     size = 'standard',
     title,
@@ -13,14 +13,15 @@
     ...attributes
   }: AlertProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
 </script>
 
 <div
   {...attributes}
   class={`mc-alert ${className}`.trim()}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
   data-tone={tone}
 >
@@ -53,56 +54,29 @@
   }
 
   .mc-alert[data-tone='info'] {
-    background: color-mix(
-      in srgb,
-      var(--mc-colour-interactive) var(--mc-opacity-status-subtle),
-      var(--mc-colour-surface)
-    );
+    --mc-alert-tone: var(--mc-colour-interactive);
   }
-
   .mc-alert[data-tone='success'] {
-    background: color-mix(
-      in srgb,
-      var(--mc-colour-success) var(--mc-opacity-status-subtle),
-      var(--mc-colour-surface)
-    );
+    --mc-alert-tone: var(--mc-colour-success);
   }
-
   .mc-alert[data-tone='warning'] {
-    background: color-mix(
-      in srgb,
-      var(--mc-colour-warning) var(--mc-opacity-status-subtle),
-      var(--mc-colour-surface)
-    );
+    --mc-alert-tone: var(--mc-colour-warning);
+  }
+  .mc-alert[data-tone='danger'] {
+    --mc-alert-tone: var(--mc-colour-danger);
   }
 
-  .mc-alert[data-tone='danger'] {
+  .mc-alert:not([data-tone='neutral']) {
     background: color-mix(
       in srgb,
-      var(--mc-colour-danger) var(--mc-opacity-status-subtle),
-      var(--mc-colour-surface)
+      var(--mc-alert-tone) var(--mc-opacity-feedback-tint),
+      var(--mc-colour-surface-low)
     );
   }
 
   .mc-alert__icon {
     flex: 0 0 auto;
-    color: var(--mc-colour-text-secondary);
-  }
-
-  .mc-alert[data-tone='info'] .mc-alert__icon {
-    color: var(--mc-colour-interactive);
-  }
-
-  .mc-alert[data-tone='success'] .mc-alert__icon {
-    color: var(--mc-colour-success);
-  }
-
-  .mc-alert[data-tone='warning'] .mc-alert__icon {
-    color: var(--mc-colour-warning);
-  }
-
-  .mc-alert[data-tone='danger'] .mc-alert__icon {
-    color: var(--mc-colour-danger);
+    color: var(--mc-alert-tone, var(--mc-colour-text-secondary));
   }
 
   .mc-alert__content {
@@ -112,6 +86,7 @@
   }
 
   .mc-alert__title {
+    color: var(--mc-alert-tone, var(--mc-colour-text-primary));
     font-weight: var(--mc-font-weight-bold);
   }
 

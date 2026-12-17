@@ -19,7 +19,13 @@
     gap: var(--mc-space-3);
     align-items: center;
     justify-content: space-between;
-    background: var(--mc-colour-surface-low);
+    background: var(--mc-colour-surface-highest);
+    font-family: var(--mc-typography-label-family);
+    font-weight: var(--mc-font-weight-bold);
+  }
+
+  .mc-panel-header > :global(.mc-typography[data-variant='small']) {
+    font-weight: inherit;
   }
 
   @media (forced-colors: active) {

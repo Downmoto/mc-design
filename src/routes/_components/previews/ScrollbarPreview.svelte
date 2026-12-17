@@ -26,7 +26,6 @@
     block-size: var(--mc-space-8);
     padding: var(--mc-space-2);
     overflow: auto;
-    border: var(--mc-border-width-default) solid var(--mc-colour-border);
     border-radius: var(--mc-radius-1);
   }
 

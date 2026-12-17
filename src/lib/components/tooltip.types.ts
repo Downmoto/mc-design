@@ -1,8 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type TooltipSize = 'compact' | 'standard';
 
 export interface TooltipTriggerProps {
@@ -21,7 +19,7 @@ type NativeSpanAttributes = Omit<
 
 export type TooltipProps = NativeSpanAttributes & {
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   content: string;
   open?: boolean;
   size?: TooltipSize;

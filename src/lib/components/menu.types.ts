@@ -5,8 +5,6 @@ import type {
   HTMLButtonAttributes,
 } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type MenuSize = 'compact' | 'standard';
 export type MenuAlign = 'start' | 'end';
 export type MenuMode = 'button' | 'context';
@@ -42,7 +40,7 @@ type MenuBaseProps = NativeDivAttributes & {
   align?: MenuAlign;
   children: Snippet;
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   disabled?: boolean;
   open?: boolean;
   size?: MenuSize;

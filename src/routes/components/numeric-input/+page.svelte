@@ -126,7 +126,7 @@
         <li>The native spinbutton supports keyboard stepping</li>
         <li>Description and error text are connected with aria-describedby</li>
         <li>Errors set aria-invalid and are announced politely</li>
-        <li>The required indicator follows the active consumer colour</li>
+        <li>The required indicator follows the active accent colour</li>
       </Typography>
     </div>
   </div>

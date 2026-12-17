@@ -1,5 +1,5 @@
 <script lang="ts">
-  import InfoIcon from 'phosphor-svelte/lib/InfoIcon';
+  import FeedbackIcon from '../../_components/FeedbackIcon.svelte';
 
   import {
     Card,
@@ -23,7 +23,7 @@
   let showIcon = $state(true);
 </script>
 
-{#snippet infoIcon()}<InfoIcon />{/snippet}
+{#snippet feedbackIcon()}<FeedbackIcon {tone} />{/snippet}
 
 <svelte:head>
   <title>Alert · MemoryCore component library</title>
@@ -51,7 +51,7 @@
           {size}
           {title}
           {tone}
-          leadingIcon={showIcon ? infoIcon : undefined}
+          leadingIcon={showIcon ? feedbackIcon : undefined}
         >
           {message || 'Alert message'}
         </Alert>
@@ -109,7 +109,7 @@
       <Typography variant="list">
         <li>Static alerts remain ordinary content in reading order</li>
         <li>Icons are decorative and hidden from assistive technology</li>
-        <li>Text communicates meaning alongside colour and border treatment</li>
+        <li>Text communicates meaning alongside colour and icons</li>
         <li>
           Add role="alert" only when dynamically inserting an urgent message
         </li>
@@ -171,7 +171,7 @@
             ></td
           >
           <td><Typography variant="inline-code">'neutral'</Typography></td>
-          <td>Sets the semantic border and icon colour</td>
+          <td>Sets the semantic surface and icon colour</td>
         </tr>
         <tr>
           <th scope="row"
@@ -195,11 +195,11 @@
         </tr>
         <tr>
           <th scope="row"
-            ><Typography variant="inline-code">consumer</Typography></th
+            ><Typography variant="inline-code">accent</Typography></th
           >
-          <td><Typography variant="inline-code">ConsumerId</Typography></td>
+          <td><Typography variant="inline-code">string</Typography></td>
           <td>Inherited</td>
-          <td>Applies a registered consumer mapping to the info tone</td>
+          <td>Applies a hex accent to the info tone</td>
         </tr>
       </tbody>
     </table>

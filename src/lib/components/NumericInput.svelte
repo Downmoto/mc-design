@@ -2,7 +2,7 @@
   import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
   import CaretUpIcon from 'phosphor-svelte/lib/CaretUpIcon';
 
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { NumericInputProps } from './numeric-input.types.js';
 
   const generatedId = $props.id();
@@ -11,7 +11,7 @@
     'aria-describedby': ariaDescribedby,
     'aria-invalid': ariaInvalid,
     class: className = '',
-    consumer,
+    accent,
     description = '',
     disabled = false,
     error = '',
@@ -31,8 +31,7 @@
   let repeatDelay: ReturnType<typeof setTimeout> | undefined;
   let repeatInterval: ReturnType<typeof setInterval> | undefined;
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let controlId = $derived(id ?? `${generatedId}-control`);
   let message = $derived(error || description);
   let messageId = $derived(`${controlId}-message`);
@@ -86,7 +85,9 @@
   class={`mc-numeric-input ${className}`.trim()}
   data-disabled={disabled || undefined}
   data-error={Boolean(error) || undefined}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-readonly={readonly || undefined}
   data-size={size}
 >
@@ -237,16 +238,6 @@
     );
   }
 
-  .mc-numeric-input__steppers::after {
-    position: absolute;
-    inset: 50% 0 auto;
-    block-size: var(--mc-border-width-default);
-    background: var(--mc-colour-surface-high);
-    content: '';
-    pointer-events: none;
-    transform: translateY(-50%);
-  }
-
   .mc-numeric-input__stepper {
     display: grid;
     min-inline-size: 0;
@@ -279,13 +270,9 @@
 
   .mc-numeric-input__stepper:focus-visible {
     color: var(--mc-colour-interactive);
-    outline: 0;
-    box-shadow: inset 0 0 var(--mc-space-2)
-      color-mix(
-        in srgb,
-        var(--mc-colour-interactive) var(--mc-opacity-focus-shadow),
-        transparent
-      );
+    outline: var(--mc-border-width-emphasised) solid
+      var(--mc-colour-text-primary);
+    outline-offset: calc(-1 * var(--mc-border-width-emphasised));
   }
 
   .mc-numeric-input__stepper:disabled {
@@ -296,10 +283,6 @@
   @media (forced-colors: active) {
     .mc-numeric-input__steppers {
       border-color: FieldText;
-    }
-
-    .mc-numeric-input__steppers::after {
-      background: FieldText;
     }
 
     .mc-numeric-input__stepper {

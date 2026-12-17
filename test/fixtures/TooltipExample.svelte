@@ -1,17 +1,12 @@
 <script lang="ts">
-  import {
-    Button,
-    Tooltip,
-    type ConsumerId,
-    type TooltipSize,
-  } from '../../src/lib/index.js';
+  import { Button, Tooltip, type TooltipSize } from '../../src/lib/index.js';
 
   let {
-    consumer,
+    accent,
     initialOpen = false,
     size = 'standard',
   }: {
-    consumer?: ConsumerId;
+    accent?: string;
     initialOpen?: boolean;
     size?: TooltipSize;
   } = $props();
@@ -25,7 +20,7 @@
 
 <Tooltip
   content="More information"
-  {consumer}
+  {accent}
   bind:open
   class="custom-tooltip"
   data-example="information"

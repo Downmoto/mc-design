@@ -172,17 +172,16 @@ describe('Select', () => {
     expect(combobox).toHaveFocus();
   });
 
-  it('applies a consumer mapping', () => {
+  it('applies an accent colour', () => {
     const { container } = render(Select, {
       children: options,
-      consumer: 'website',
+      accent: '#6366f1',
       label: 'Theme',
     });
 
-    expect(container.firstElementChild).toHaveAttribute(
-      'data-mc-product',
-      'website',
-    );
+    expect(container.firstElementChild).toHaveStyle({
+      '--mc-colour-interactive': '#6366f1',
+    });
   });
 
   it('has no automatically detectable accessibility violations', async () => {

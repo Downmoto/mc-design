@@ -4,11 +4,11 @@
   import { Badge, type BadgeProps } from '#lib/index.js';
 
   let {
-    consumer,
+    accent,
     size = 'standard',
     tone = 'neutral',
     withIcon = false,
-  }: Pick<BadgeProps, 'consumer' | 'size' | 'tone'> & {
+  }: Pick<BadgeProps, 'accent' | 'size' | 'tone'> & {
     withIcon?: boolean;
   } = $props();
 </script>
@@ -16,7 +16,7 @@
 <Badge
   class="custom-badge"
   data-example="release"
-  {consumer}
+  {accent}
   {size}
   {tone}
   leadingIcon={withIcon ? icon : undefined}

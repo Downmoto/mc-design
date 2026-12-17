@@ -23,12 +23,7 @@
   } = $props();
 </script>
 
-<Card
-  class="custom-card"
-  consumer="website"
-  data-example="project"
-  {orientation}
->
+<Card class="custom-card" accent="#6366f1" data-example="project" {orientation}>
   {#if hero}
     <CardHero data-part="hero"><div aria-hidden="true">Effect</div></CardHero>
   {/if}

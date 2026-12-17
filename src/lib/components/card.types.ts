@@ -1,8 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type CardOrientation = 'horizontal' | 'vertical';
 
 type NativeArticleAttributes = Omit<
@@ -23,7 +21,7 @@ type NativeSectionAttributes = Omit<
 export type CardProps = NativeArticleAttributes & {
   children?: Snippet;
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   orientation?: CardOrientation;
 };
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { activeTheme } from '../active-theme.js';
   import mBorderInverse from '../assets/m-border-inverse.svg?url';
   import mBorder from '../assets/m-border.svg?url';
   import mInverse from '../assets/m-inverse.svg?url';
@@ -11,7 +12,7 @@
 
   let {
     alt = 'MemoryCore',
-    appearance = 'default',
+    appearance = 'auto',
     class: className = '',
     variant = 'wordmark-full',
     ...attributes
@@ -32,15 +33,24 @@
     },
   };
 
-  let source = $derived(sources[appearance][variant]);
+  let image = $state<HTMLImageElement>();
+  const treatment = $derived(
+    appearance === 'auto'
+      ? activeTheme(image) === 'dark'
+        ? 'inverse'
+        : 'default'
+      : appearance,
+  );
+  const source = $derived(sources[treatment][variant]);
 </script>
 
 <img
   {...attributes}
+  bind:this={image}
   {alt}
   src={source}
   class={`mc-logo ${className}`.trim()}
-  data-appearance={appearance}
+  data-appearance={treatment}
   data-variant={variant}
 />
 

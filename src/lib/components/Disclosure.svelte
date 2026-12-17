@@ -1,27 +1,28 @@
 <script lang="ts">
   import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
 
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { DisclosureProps } from './disclosure.types.js';
 
   let {
     children,
     class: className = '',
-    consumer,
+    accent,
     open = $bindable(false),
     size = 'standard',
     summary,
     ...attributes
   }: DisclosureProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
 </script>
 
 <details
   {...attributes}
   class={`mc-disclosure ${className}`.trim()}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
   bind:open
 >
@@ -46,6 +47,7 @@
     grid-template-columns: minmax(0, 1fr) max-content;
     align-items: center;
     list-style: none;
+    border-radius: inherit;
     cursor: pointer;
     transition:
       color var(--mc-motion-duration-direct) var(--mc-motion-easing-default),
@@ -59,6 +61,7 @@
 
   .mc-disclosure__summary:hover {
     color: var(--mc-colour-interactive);
+    background: var(--mc-colour-surface-high);
   }
 
   :global(.mc-disclosure__icon) {

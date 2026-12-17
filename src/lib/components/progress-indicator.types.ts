@@ -1,7 +1,5 @@
 import type { HTMLProgressAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type ProgressIndicatorSize = 'compact' | 'standard';
 
 type NativeProgressAttributes = Omit<
@@ -11,7 +9,7 @@ type NativeProgressAttributes = Omit<
 
 export type ProgressIndicatorProps = NativeProgressAttributes & {
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   label: string;
   max?: number;
   showValue?: boolean;

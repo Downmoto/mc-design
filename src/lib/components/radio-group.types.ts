@@ -1,7 +1,5 @@
 import type { HTMLFieldsetAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type RadioGroupSize = 'compact' | 'standard';
 
 export interface RadioOption {
@@ -18,7 +16,7 @@ type NativeFieldsetAttributes = Omit<
 
 export type RadioGroupProps = NativeFieldsetAttributes & {
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   description?: string;
   disabled?: boolean;
   error?: string;

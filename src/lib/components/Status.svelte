@@ -1,24 +1,25 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { StatusProps } from './status.types.js';
 
   let {
     children,
     class: className = '',
-    consumer,
+    accent,
     size = 'standard',
     tone = 'neutral',
     ...attributes
   }: StatusProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
 </script>
 
 <span
   {...attributes}
   class={`mc-status ${className}`.trim()}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
   data-tone={tone}
   role="status"

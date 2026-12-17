@@ -2,7 +2,7 @@
   import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
   import MinusIcon from 'phosphor-svelte/lib/MinusIcon';
 
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { CheckboxProps } from './checkbox.types.js';
 
   const generatedId = $props.id();
@@ -13,7 +13,7 @@
     'aria-labelledby': ariaLabelledby,
     checked = $bindable(false),
     class: className = '',
-    consumer,
+    accent,
     disabled = false,
     error = '',
     id,
@@ -24,8 +24,7 @@
     ...attributes
   }: CheckboxProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let controlId = $derived(id ?? `${generatedId}-control`);
   let labelId = $derived(`${controlId}-label`);
   let messageId = $derived(`${controlId}-message`);
@@ -40,7 +39,9 @@
   class={`mc-checkbox ${className}`.trim()}
   data-disabled={disabled || undefined}
   data-error={Boolean(error) || undefined}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
 >
   <label class="mc-checkbox__control" for={controlId}>
@@ -98,15 +99,12 @@
     inline-size: var(--mc-checkbox-box-size);
     block-size: var(--mc-checkbox-box-size);
     place-items: center;
-    color: var(--mc-colour-background);
-    background: var(--mc-colour-surface-high);
+    color: var(--mc-colour-on-interactive);
+    background: var(--mc-colour-choice-rest);
     border: 0;
     border-radius: var(--mc-radius-1);
-    transition:
-      background-color var(--mc-motion-duration-direct)
-        var(--mc-motion-easing-default),
-      box-shadow var(--mc-motion-duration-direct)
-        var(--mc-motion-easing-default);
+    transition: background-color var(--mc-motion-duration-direct)
+      var(--mc-motion-easing-default);
   }
 
   :global(.mc-checkbox__check),
@@ -140,11 +138,8 @@
   }
 
   .mc-checkbox[data-error='true'] .mc-checkbox__box {
-    background: color-mix(
-      in srgb,
-      var(--mc-colour-danger) var(--mc-opacity-status-emphasised),
-      var(--mc-colour-surface-high)
-    );
+    color: var(--mc-colour-background);
+    background-color: var(--mc-colour-danger);
   }
 
   .mc-checkbox__label {

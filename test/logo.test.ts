@@ -3,15 +3,23 @@ import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
 import borderedMarkInverse from '../src/lib/assets/m-border-inverse.svg?url';
+import inverse from '../src/lib/assets/MemoryCore-inverse.svg?url';
+import { tick } from 'svelte';
 import fullWordmark from '../src/lib/assets/MemoryCore.svg?url';
 import { Logo } from '../src/lib/index.js';
 
 describe('Logo', () => {
-  it('renders the full wordmark by default', () => {
+  it('follows theme changes when appearance is omitted', async () => {
     const { getByRole } = render(Logo);
     const logo = getByRole('img', { name: 'MemoryCore' });
 
     expect(logo).toHaveClass('mc-logo');
+    expect(logo).toHaveAttribute('data-appearance', 'inverse');
+    expect(logo).toHaveAttribute('src', inverse);
+    document.documentElement.dataset.mcTheme = 'light';
+    await tick();
+    await tick();
+    delete document.documentElement.dataset.mcTheme;
     expect(logo).toHaveAttribute('data-appearance', 'default');
     expect(logo).toHaveAttribute('data-variant', 'wordmark-full');
     expect(logo).toHaveAttribute('src', fullWordmark);

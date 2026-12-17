@@ -172,6 +172,5 @@
     inline-size: min(100%, var(--mc-size-sidebar-properties-default));
     min-block-size: calc(var(--mc-size-control-large) * 5);
     overflow: hidden;
-    border: var(--mc-border-width-default) solid var(--mc-colour-border);
   }
 </style>

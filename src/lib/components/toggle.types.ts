@@ -1,8 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 type LabelledToggleSize = 'compact' | 'standard' | 'large';
 type IconToggleSize = 'icon-compact' | 'icon' | 'icon-large';
 export type ToggleAppearance = 'ghost' | 'secondary';
@@ -16,7 +14,7 @@ type NativeButtonAttributes = Omit<
 export type ToggleProps = NativeButtonAttributes & {
   appearance?: ToggleAppearance;
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   disabled?: boolean;
   pressed?: boolean;
   type?: 'button' | 'submit' | 'reset';

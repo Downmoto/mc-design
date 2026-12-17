@@ -2,11 +2,11 @@
   import { Status, type StatusProps } from '#lib/index.js';
 
   let {
-    consumer,
+    accent,
     label = 'Available',
     size = 'standard',
     tone = 'neutral',
-  }: Pick<StatusProps, 'consumer' | 'size' | 'tone'> & {
+  }: Pick<StatusProps, 'accent' | 'size' | 'tone'> & {
     label?: string;
   } = $props();
 </script>
@@ -14,7 +14,7 @@
 <Status
   class="custom-status"
   data-example="availability"
-  {consumer}
+  {accent}
   {size}
   {tone}
 >

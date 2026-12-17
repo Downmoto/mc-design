@@ -144,11 +144,11 @@
         </tr>
         <tr>
           <th scope="row"
-            ><Typography variant="inline-code">consumer</Typography></th
+            ><Typography variant="inline-code">accent</Typography></th
           >
-          <td><Typography variant="inline-code">ConsumerId</Typography></td>
+          <td><Typography variant="inline-code">string</Typography></td>
           <td>Inherited</td>
-          <td>Applies a registered consumer mapping to the accent tone</td>
+          <td>Applies a hex accent to the accent tone</td>
         </tr>
       </tbody>
     </table>

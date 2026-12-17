@@ -13,31 +13,49 @@
 
   let toolbar: HTMLDivElement;
 
-  const controlSelector = [
-    'button:not(:disabled)',
-    'a[href]',
-    '[role="button"]:not([aria-disabled="true"])',
-    '[role="checkbox"]:not([aria-disabled="true"])',
-    '[role="radio"]:not([aria-disabled="true"])',
-    '[role="switch"]:not([aria-disabled="true"])',
-  ].join(',');
+  const controlSelector =
+    'button,a[href],[role="button"],[role="checkbox"],[role="radio"],[role="switch"]';
 
   function controls(): HTMLElement[] {
     return [...toolbar.querySelectorAll<HTMLElement>(controlSelector)].filter(
-      (control) =>
-        !control.hidden && control.closest('[role="toolbar"]') === toolbar,
+      (control) => control.closest('[role="toolbar"]') === toolbar,
     );
   }
 
+  function availableControl(control: HTMLElement): boolean {
+    if (
+      control.matches(':disabled') ||
+      control.closest(
+        '[hidden],[inert],[aria-hidden="true"],[aria-disabled="true"]',
+      )
+    )
+      return false;
+    for (
+      let node: HTMLElement | null = control;
+      node && node !== toolbar;
+      node = node.parentElement
+    ) {
+      const style = getComputedStyle(node);
+      if (
+        style.display === 'none' ||
+        style.visibility === 'hidden' ||
+        style.visibility === 'collapse'
+      )
+        return false;
+    }
+    return true;
+  }
+
   function setTabStop(control?: HTMLElement): void {
-    const available = controls();
+    const candidates = controls();
+    const available = candidates.filter(availableControl);
     const tabStop =
       control && available.includes(control)
         ? control
         : (available.find((candidate) => candidate.tabIndex === 0) ??
           available[0]);
 
-    for (const candidate of available) {
+    for (const candidate of candidates) {
       candidate.tabIndex = candidate === tabStop ? 0 : -1;
     }
   }
@@ -50,7 +68,7 @@
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
       return;
 
-    const available = controls();
+    const available = controls().filter(availableControl);
     const current = available.indexOf(event.target as HTMLElement);
     if (current === -1) return;
 
@@ -80,7 +98,17 @@
 
     const observer = new MutationObserver(() => setTabStop());
     observer.observe(toolbar, {
-      attributeFilter: ['aria-disabled', 'disabled', 'href', 'hidden'],
+      attributeFilter: [
+        'aria-disabled',
+        'disabled',
+        'href',
+        'hidden',
+        'inert',
+        'aria-hidden',
+        'class',
+        'style',
+        'role',
+      ],
       attributes: true,
       childList: true,
       subtree: true,
@@ -119,7 +147,6 @@
 
   .mc-toolbar[data-variant='surface'] {
     background: var(--mc-colour-surface-high);
-    box-shadow: var(--mc-shadow-1);
   }
 
   .mc-toolbar[data-orientation='vertical'] {

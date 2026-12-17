@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { TextInputProps } from './text-input.types.js';
 
   const generatedId = $props.id();
@@ -8,7 +8,7 @@
     'aria-describedby': ariaDescribedby,
     'aria-invalid': ariaInvalid,
     class: className = '',
-    consumer,
+    accent,
     description = '',
     disabled = false,
     error = '',
@@ -24,8 +24,7 @@
     ...attributes
   }: TextInputProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let inputId = $derived(id ?? `${generatedId}-control`);
   let message = $derived(error || description);
   let messageId = $derived(`${inputId}-message`);
@@ -41,7 +40,9 @@
   data-disabled={disabled || undefined}
   data-error={Boolean(error) || undefined}
   data-leading-icon={Boolean(leadingIcon) || undefined}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-readonly={readonly || undefined}
   data-size={size}
   data-trailing-icon={Boolean(trailingIcon) || undefined}

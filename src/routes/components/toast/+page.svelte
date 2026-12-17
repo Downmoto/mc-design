@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CheckCircleIcon from 'phosphor-svelte/lib/CheckCircleIcon';
+  import FeedbackIcon from '../../_components/FeedbackIcon.svelte';
 
   import {
     Card,
@@ -32,7 +32,7 @@
   }
 </script>
 
-{#snippet successIcon()}<CheckCircleIcon />{/snippet}
+{#snippet feedbackIcon()}<FeedbackIcon {tone} />{/snippet}
 
 <svelte:head>
   <title>Toast · MemoryCore component library</title>
@@ -58,7 +58,7 @@
       <div class="toast-sample">
         <Toast
           {dismissible}
-          leadingIcon={showIcon ? successIcon : undefined}
+          leadingIcon={showIcon ? feedbackIcon : undefined}
           bind:open
           {size}
           timeout={Number(timeout)}

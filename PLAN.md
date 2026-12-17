@@ -27,7 +27,7 @@ Token implementation may begin while release automation and documentation choice
 - [x] Add the approved DitherTool and AethelTool consumer-primary pairs.
 - [x] Add light and dark semantic colour aliases.
 - [x] Add typography families, weights, sizes, and line heights.
-- [x] Add spacing, size, radius, border, shadow, motion, breakpoint, and layer tokens.
+- [x] Add spacing, size, radius, outline, motion, breakpoint, and layer tokens.
 - [x] Generate the initial Svelte-compatible consumer output.
 - [x] Document token names, values, roles, and override rules.
 - [x] Add validation that catches missing references, duplicate names, and invalid theme mappings.
@@ -37,8 +37,8 @@ Token implementation may begin while release automation and documentation choice
 - [x] Implement dark and light themes.
 - [x] Use dark as the default when no stored selection exists.
 - [x] Add `Dark`, `Light`, and `System` settings support.
-- [x] Keep the default `colour-interactive` role neutral and map registered consumers to their primary pairs.
-- [x] Support registered consumer-primary mappings while rejecting reserved pairs without values.
+- [x] Keep the default `colour-interactive` role neutral and support hex accents.
+- [x] Warn about low-contrast accents while preserving the supplied colour.
 - [x] Preserve operating-system high-contrast and forced-colour behaviour.
 - [x] Verify every semantic colour pairing against its contrast requirement.
 
@@ -46,7 +46,7 @@ Token implementation may begin while release automation and documentation choice
 
 Required components are tracked in one list. Items marked `website first` form the shared baseline for memorycore.dev; the remaining items follow consumer demand.
 
-- [x] Configuration: Consumer
+- [x] Configuration: Accent
 - [x] Configuration: Scrollbar
 - [x] Actions: Button, including link and icon presentations (`website first`)
 - [x] Actions: Action group (`website first`)

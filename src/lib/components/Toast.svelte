@@ -2,7 +2,7 @@
   import { onDestroy } from 'svelte';
   import XIcon from 'phosphor-svelte/lib/XIcon';
 
-  import { getConsumerContext } from '../consumer-context.js';
+  import { provideAccent } from '../accent-context.svelte.js';
   import Alert from './Alert.svelte';
   import Button from './Button.svelte';
   import type { ToastProps } from './toast.types.js';
@@ -11,7 +11,7 @@
     'aria-live': ariaLive = 'polite',
     children,
     class: className = '',
-    consumer,
+    accent,
     dismissible = true,
     leadingIcon,
     onclose,
@@ -24,8 +24,7 @@
     ...attributes
   }: ToastProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  provideAccent(() => accent);
   let timer: ReturnType<typeof setTimeout> | undefined;
   let remaining = 0;
   let startedAt = 0;
@@ -47,7 +46,7 @@
 
   function schedule(): void {
     clearTimer();
-    if (!open || paused || timeout <= 0 || remaining <= 0) return;
+    if (!open || paused || timeout <= 0) return;
 
     startedAt = Date.now();
     timer = setTimeout(dismiss, remaining);
@@ -94,8 +93,12 @@
   }
 
   $effect(() => {
-    open;
-    timeout;
+    if (!open) {
+      focusWithin = false;
+      pointerHovered = false;
+      paused = false;
+      return;
+    }
     remaining = timeout;
     schedule();
     return clearTimer;
@@ -119,21 +122,13 @@
   onpointerleave={handlePointerleave}
 >
   {#if open}
-    <Alert
-      class="mc-toast__alert"
-      consumer={resolvedConsumer}
-      {leadingIcon}
-      {size}
-      {title}
-      {tone}
-    >
+    <Alert class="mc-toast__alert" {leadingIcon} {size} {title} {tone}>
       {@render children()}
     </Alert>
     {#if dismissible}
       <Button
         appearance="ghost"
         class="mc-toast__dismiss"
-        consumer={resolvedConsumer}
         size="icon-compact"
         title="Dismiss notification"
         aria-label="Dismiss notification"
@@ -160,18 +155,13 @@
       display var(--mc-motion-duration-standard) allow-discrete;
   }
 
-  .mc-toast :global(.mc-toast__alert) {
+  .mc-toast:has(:global(.mc-toast__dismiss)) :global(.mc-toast__alert) {
     padding-inline-end: var(--mc-space-7);
-    box-shadow: var(--mc-shadow-2);
-  }
-
-  .mc-toast[data-size='compact'] :global(.mc-toast__alert) {
-    padding-inline-end: var(--mc-space-6);
   }
 
   .mc-toast :global(.mc-toast__dismiss) {
     position: absolute;
-    inset-block-start: var(--mc-space-2);
+    inset-block-start: var(--mc-space-1);
     inset-inline-end: var(--mc-space-2);
   }
 

@@ -136,7 +136,7 @@
   bind:open
   id={contentId}
   labelledby={triggerId}
-  consumer={parent.consumer}
+  accent={parent.accent}
   size={parent.size}
   getTrigger={() => triggerElement}
   {getPosition}

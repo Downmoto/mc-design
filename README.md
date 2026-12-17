@@ -33,6 +33,17 @@ Common commands:
 | `npm run tokens:generate` | Regenerate token outputs        |
 | `npm test`                | Run the test suite              |
 
+## Visual regression tests
+
+Install Chromium with `npx playwright install chromium`, then run
+`npm run test:visual`. The suite starts a local workbench and checks neutral
+and accented previews in both themes, system colour changes and a 320 px mobile
+layout. Run this separately from `npm run check`.
+
+Screenshots in `visual/` are platform-specific. The initial baselines use
+Chromium on macOS. Review differences before updating intentional changes
+with `npm run test:visual -- --update-snapshots`.
+
 ## Usage
 
 Import the shared styles once, then import the components required by the view:
@@ -73,29 +84,43 @@ setTheme('system');
 The helpers apply `data-mc-theme` to the document root and persist the selected
 setting.
 
-### Consumer colours
+### Surfaces and accents
 
-Components use neutral interactive colours by default. Set a registered
-consumer on one component with its `consumer` prop:
+Five [surface levels](docs/tokens.md) distinguish backgrounds, groups, fields
+and overlays. See the [light palette](docs/assets/surface-palette-light.svg)
+and [dark palette](docs/assets/surface-palette-dark.svg). Keyboard focus uses a
+high-contrast outline. Forced colours retain system boundaries.
 
-```svelte
-<Button consumer="website">Save changes</Button>
-```
-
-Use `Consumer` to apply the same consumer colour mapping to a component tree:
+Interactive colours default to neutral. `Accent` supplies a hex colour through
+Svelte context without adding a wrapper element. The nearest provider wins.
+A component can override the inherited colour for an individual action.
 
 ```svelte
 <script lang="ts">
-  import { Button, Consumer } from '@memorycore/design';
+  import { Accent, Button } from '@memorycore/design';
 </script>
 
-<Consumer consumer="dithertool">
-  <Button>Process image</Button>
-</Consumer>
+<Accent accent="#6366f1">
+  <Button>Save changes</Button>
+  <Button accent="#0d9488">Publish</Button>
+</Accent>
 ```
 
-A component-level `consumer` prop takes precedence over the nearest provider.
-Registered consumers are `website`, `dithertool`, and `aetheltool`.
+Use `#RGB`, `#RGBA`, `#RRGGBB` or `#RRGGBBAA`. Invalid values fall back to
+the inherited accent or the neutral default. The library preserves the supplied
+colour and picks a contrasting label for filled controls. The browser console
+reports low contrast against the component's solid surface and shows the
+contrast of the label on the fill. Transparent accents are composited before
+checking contrast. Check gradients and images separately.
+
+`Logo` follows the active theme automatically. Use `appearance="default"` or
+`appearance="inverse"` for artwork on a fixed surface.
+
+To migrate, replace `Consumer` with `Accent` and each `consumer` prop with
+`accent` and a hex value. The registry, `ConsumerId`, `data-mc-product` mappings
+and `--mc-product-primary` override have been removed. Existing product colours
+remain available as foundation values. CSS integrations can set
+`--mc-colour-interactive` and `--mc-colour-on-interactive` together.
 
 ### Scrollbars
 
@@ -126,7 +151,7 @@ The package includes:
 - Feedback: Alert, Toast, Status, ProgressIndicator, Tooltip, Dialog, and
   EmptyState
 - Content and layout: Typography, Badge, Panel, Card, List, Table, and Sidebar
-- Configuration: Consumer and Scrollbar
+- Configuration: Accent and Scrollbar
 
 Run `npm run dev` for live examples, variants, API details, token references,
 and accessibility guidance.

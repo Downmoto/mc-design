@@ -4,8 +4,6 @@ import type {
   HTMLButtonAttributes,
 } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type ButtonAppearance = 'primary' | 'secondary' | 'ghost' | 'link';
 type LabelledButtonSize = 'compact' | 'standard' | 'large';
 type IconButtonSize = 'icon-compact' | 'icon' | 'icon-large';
@@ -25,7 +23,7 @@ export type ButtonProps = NativeButtonAttributes &
   NativeAnchorAttributes & {
     appearance?: ButtonAppearance;
     class?: string;
-    consumer?: ConsumerId;
+    accent?: string;
     disabled?: boolean;
     href?: string;
     loading?: boolean;

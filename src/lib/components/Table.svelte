@@ -57,7 +57,8 @@
     vertical-align: top;
   }
 
-  .mc-table[data-variant='divided'] :global(th),
+  .mc-table[data-variant='divided'] :global(tbody th),
+  .mc-table[data-variant='divided'] :global(tfoot th),
   .mc-table[data-variant='divided'] :global(td) {
     background: var(--mc-colour-surface);
   }
@@ -70,7 +71,8 @@
   }
 
   .mc-table > :global(thead) :global(th) {
-    background: var(--mc-colour-surface-high);
+    font-weight: var(--mc-font-weight-bold);
+    background: var(--mc-colour-surface-highest);
   }
 
   .mc-table[data-size='compact'] :global(th),

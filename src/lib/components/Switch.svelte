@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { SwitchProps } from './switch.types.js';
 
   const generatedId = $props.id();
@@ -10,7 +10,7 @@
     'aria-labelledby': ariaLabelledby,
     checked = $bindable(false),
     class: className = '',
-    consumer,
+    accent,
     description = '',
     disabled = false,
     error = '',
@@ -21,8 +21,7 @@
     ...attributes
   }: SwitchProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let controlId = $derived(id ?? `${generatedId}-control`);
   let labelId = $derived(`${controlId}-label`);
   let message = $derived(error || description);
@@ -38,7 +37,9 @@
   class={`mc-switch ${className}`.trim()}
   data-disabled={disabled || undefined}
   data-error={Boolean(error) || undefined}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
 >
   <label class="mc-switch__control" for={controlId}>
@@ -100,14 +101,11 @@
     flex: 0 0 auto;
     inline-size: var(--mc-switch-track-inline-size);
     block-size: var(--mc-switch-track-block-size);
-    background: var(--mc-colour-surface-high);
+    background: var(--mc-colour-track);
     border: 0;
     border-radius: var(--mc-radius-3);
-    transition:
-      background-color var(--mc-motion-duration-direct)
-        var(--mc-motion-easing-default),
-      box-shadow var(--mc-motion-duration-direct)
-        var(--mc-motion-easing-default);
+    transition: background-color var(--mc-motion-duration-direct)
+      var(--mc-motion-easing-default);
   }
 
   .mc-switch__thumb {
@@ -116,7 +114,7 @@
     inset-inline-start: var(--mc-switch-thumb-offset);
     inline-size: var(--mc-switch-thumb-size);
     block-size: var(--mc-switch-thumb-size);
-    background: var(--mc-colour-text-secondary);
+    background: var(--mc-colour-background);
     border-radius: 50%;
     transform: translateY(-50%);
     transition:
@@ -130,7 +128,7 @@
   }
 
   .mc-switch__native:checked + .mc-switch__track .mc-switch__thumb {
-    background: var(--mc-colour-background);
+    background: var(--mc-colour-on-interactive);
     transform: translate(var(--mc-switch-thumb-travel), -50%);
   }
 

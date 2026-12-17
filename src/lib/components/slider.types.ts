@@ -1,7 +1,5 @@
 import type { HTMLInputAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type SliderSize = 'compact' | 'standard';
 
 type NativeSliderAttributes = Omit<
@@ -11,7 +9,7 @@ type NativeSliderAttributes = Omit<
 
 export type SliderProps = NativeSliderAttributes & {
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   error?: string;
   label: string;
   max?: number;

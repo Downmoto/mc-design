@@ -26,6 +26,5 @@
   .mc-sidebar-inset:has(+ :global(.mc-sidebar[data-variant='inset'])) {
     margin: var(--mc-space-2);
     border-radius: var(--mc-radius-2);
-    box-shadow: var(--mc-shadow-1);
   }
 </style>

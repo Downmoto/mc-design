@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { SliderProps } from './slider.types.js';
 
   const generatedId = $props.id();
@@ -9,7 +9,7 @@
     'aria-invalid': ariaInvalid,
     'aria-valuetext': ariaValueText,
     class: className = '',
-    consumer,
+    accent,
     disabled = false,
     error = '',
     id,
@@ -24,8 +24,7 @@
     ...attributes
   }: SliderProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let controlId = $derived(id ?? `${generatedId}-control`);
   let messageId = $derived(`${controlId}-message`);
   let describedBy = $derived(
@@ -47,7 +46,9 @@
   class={`mc-slider ${className}`.trim()}
   data-disabled={disabled || undefined}
   data-error={Boolean(error) || undefined}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
 >
   <div class="mc-slider__heading">
@@ -84,13 +85,12 @@
   .mc-slider {
     --mc-slider-control-block-size: var(--mc-size-control-standard);
     --mc-slider-thumb-size: var(--mc-size-icon-standard);
-    --mc-slider-track-size: var(--mc-space-2);
+    --mc-slider-track-size: var(--mc-space-1);
   }
 
   .mc-slider[data-size='compact'] {
     --mc-slider-control-block-size: var(--mc-size-control-compact);
     --mc-slider-thumb-size: var(--mc-size-icon-compact);
-    --mc-slider-track-size: var(--mc-space-1);
   }
 
   .mc-slider__control {
@@ -114,7 +114,7 @@
     background: linear-gradient(
       to right,
       var(--mc-colour-interactive) 0 var(--mc-slider-fill),
-      var(--mc-colour-surface-high) var(--mc-slider-fill) 100%
+      var(--mc-colour-track) var(--mc-slider-fill) 100%
     );
     border: 0;
     border-radius: var(--mc-radius-3);
@@ -125,7 +125,7 @@
     background: linear-gradient(
       to right,
       var(--mc-colour-interactive) 0 var(--mc-slider-fill),
-      var(--mc-colour-surface-high) var(--mc-slider-fill) 100%
+      var(--mc-colour-track) var(--mc-slider-fill) 100%
     );
     border: 0;
     border-radius: var(--mc-radius-3);
@@ -138,7 +138,11 @@
     margin-block-start: calc(
       (var(--mc-slider-track-size) - var(--mc-slider-thumb-size)) / 2
     );
-    background: var(--mc-colour-interactive);
+    background: radial-gradient(
+      circle,
+      var(--mc-colour-on-interactive) 0 var(--mc-space-1),
+      var(--mc-colour-interactive) var(--mc-space-1)
+    );
     border: 0;
     border-radius: 50%;
     appearance: none;
@@ -148,16 +152,22 @@
     box-sizing: border-box;
     inline-size: var(--mc-slider-thumb-size);
     block-size: var(--mc-slider-thumb-size);
-    background: var(--mc-colour-interactive);
+    background: radial-gradient(
+      circle,
+      var(--mc-colour-on-interactive) 0 var(--mc-space-1),
+      var(--mc-colour-interactive) var(--mc-space-1)
+    );
     border: 0;
     border-radius: 50%;
   }
 
-  .mc-slider__control:hover:not(:disabled)::-webkit-slider-thumb {
+  .mc-slider__heading:not(:hover)
+    + .mc-slider__control:hover:not(:disabled)::-webkit-slider-thumb {
     filter: brightness(var(--mc-brightness-interactive-hover));
   }
 
-  .mc-slider__control:hover:not(:disabled)::-moz-range-thumb {
+  .mc-slider__heading:not(:hover)
+    + .mc-slider__control:hover:not(:disabled)::-moz-range-thumb {
     filter: brightness(var(--mc-brightness-interactive-hover));
   }
 

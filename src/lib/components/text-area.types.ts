@@ -1,7 +1,5 @@
 import type { HTMLTextareaAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type TextAreaSize = 'compact' | 'standard';
 
 type NativeTextAreaAttributes = Omit<
@@ -11,7 +9,7 @@ type NativeTextAreaAttributes = Omit<
 
 export type TextAreaProps = NativeTextAreaAttributes & {
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   description?: string;
   error?: string;
   label: string;

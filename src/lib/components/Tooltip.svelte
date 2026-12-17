@@ -1,14 +1,14 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
 
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { TooltipProps, TooltipTriggerProps } from './tooltip.types.js';
 
   const generatedId = $props.id();
 
   let {
     class: className = '',
-    consumer,
+    accent,
     content,
     id,
     open = $bindable(false),
@@ -17,8 +17,7 @@
     ...attributes
   }: TooltipProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let baseId = $derived(id ?? `${generatedId}-tooltip`);
   let tooltipId = $derived(`${baseId}-content`);
   let triggerHost: HTMLSpanElement;
@@ -197,6 +196,7 @@
 <span
   {...attributes}
   bind:this={triggerHost}
+  onclickcapture={close}
   class={`mc-tooltip ${className}`.trim()}
   id={baseId}
 >
@@ -207,7 +207,9 @@
   bind:this={tooltipElement}
   class="mc-tooltip__content"
   id={tooltipId}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
   role="tooltip"
   hidden={!open}
@@ -242,17 +244,14 @@
     background: var(--mc-colour-surface-highest);
     border: 0;
     border-radius: var(--mc-radius-1);
-    box-shadow: var(--mc-shadow-2);
     font-family: var(--mc-typography-label-family);
     font-size: var(--mc-typography-label-size);
     font-weight: var(--mc-typography-label-weight);
     line-height: var(--mc-typography-label-line-height);
     overflow-wrap: anywhere;
     opacity: 1;
-    transition:
-      opacity var(--mc-motion-duration-direct) var(--mc-motion-easing-default),
-      display var(--mc-motion-duration-direct) allow-discrete,
-      overlay var(--mc-motion-duration-direct) allow-discrete;
+    transition: opacity var(--mc-motion-duration-direct)
+      var(--mc-motion-easing-default);
   }
 
   .mc-tooltip__content:popover-open {
@@ -274,7 +273,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .mc-tooltip__content {
-      transition-duration: var(--mc-motion-duration-direct);
+      transition: none;
     }
   }
 </style>

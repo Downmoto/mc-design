@@ -15,7 +15,7 @@ export interface CatalogueEntry {
     | '/components/button'
     | '/components/card'
     | '/components/checkbox'
-    | '/components/consumer'
+    | '/components/accent'
     | '/components/disclosure'
     | '/components/dialog'
     | '/components/empty-state'
@@ -46,9 +46,9 @@ export interface CatalogueEntry {
 export const catalogue: CatalogueEntry[] = [
   {
     category: 'Configuration',
-    description: 'Provides a consumer theme to nested library components',
-    name: 'Consumer',
-    route: '/components/consumer',
+    description: 'Provides an accent colour to nested library components',
+    name: 'Accent',
+    route: '/components/accent',
   },
   {
     category: 'Configuration',

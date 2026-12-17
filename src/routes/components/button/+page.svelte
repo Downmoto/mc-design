@@ -333,11 +333,11 @@
         </tr>
         <tr>
           <th scope="row"
-            ><Typography variant="inline-code">consumer</Typography></th
+            ><Typography variant="inline-code">accent</Typography></th
           >
-          <td><Typography variant="inline-code">ConsumerId</Typography></td>
+          <td><Typography variant="inline-code">string</Typography></td>
           <td>Inherited or neutral</td>
-          <td>Sets the consumer colour mapping</td>
+          <td>Sets a hex accent</td>
         </tr>
         <tr>
           <th scope="row"

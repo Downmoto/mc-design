@@ -50,9 +50,9 @@ describe('ProgressIndicator', () => {
     expect(getByText('100%')).toBeInTheDocument();
   });
 
-  it('supports compact sizing, consumer mapping, and hidden values', () => {
+  it('supports compact sizing, accent colour, and hidden values', () => {
     const { container, queryByText } = render(ProgressIndicator, {
-      consumer: 'website',
+      accent: '#6366f1',
       label: 'Loading preview',
       showValue: false,
       size: 'compact',
@@ -60,10 +60,9 @@ describe('ProgressIndicator', () => {
     });
 
     expect(container.firstElementChild).toHaveAttribute('data-size', 'compact');
-    expect(container.firstElementChild).toHaveAttribute(
-      'data-mc-product',
-      'website',
-    );
+    expect(container.firstElementChild).toHaveStyle({
+      '--mc-colour-interactive': '#6366f1',
+    });
     expect(
       container.querySelector('.mc-progress__indeterminate'),
     ).not.toBeInTheDocument();

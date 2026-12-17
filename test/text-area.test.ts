@@ -102,16 +102,15 @@ describe('TextArea', () => {
     expect(oninput).toHaveBeenCalledOnce();
   });
 
-  it('applies a consumer mapping', () => {
+  it('applies an accent colour', () => {
     const { container } = render(TextArea, {
-      consumer: 'aetheltool',
+      accent: '#af45df',
       label: 'Project notes',
     });
 
-    expect(container.firstElementChild).toHaveAttribute(
-      'data-mc-product',
-      'aetheltool',
-    );
+    expect(container.firstElementChild).toHaveStyle({
+      '--mc-colour-interactive': '#af45df',
+    });
   });
 
   it('has no automatically detectable accessibility violations', async () => {

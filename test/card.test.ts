@@ -11,7 +11,7 @@ describe('Card', () => {
 
     expect(card).toHaveClass('custom-card');
     expect(card).toHaveAttribute('data-example', 'project');
-    expect(card).toHaveAttribute('data-mc-product', 'website');
+    expect(card).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
     expect(card).toHaveAttribute('data-orientation', 'vertical');
     expect(card?.querySelector(':scope > .mc-card-hero')).toBeInTheDocument();
     expect(

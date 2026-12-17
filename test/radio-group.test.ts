@@ -100,17 +100,16 @@ describe('RadioGroup', () => {
     expect(onchange).toHaveBeenCalledOnce();
   });
 
-  it('applies a consumer mapping', () => {
+  it('applies an accent colour', () => {
     const { container } = render(RadioGroup, {
-      consumer: 'website',
+      accent: '#6366f1',
       label: 'Theme',
       options,
     });
 
-    expect(container.firstElementChild).toHaveAttribute(
-      'data-mc-product',
-      'website',
-    );
+    expect(container.firstElementChild).toHaveStyle({
+      '--mc-colour-interactive': '#6366f1',
+    });
   });
 
   it('has no automatically detectable accessibility violations', async () => {

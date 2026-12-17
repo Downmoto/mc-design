@@ -72,16 +72,15 @@ describe('Checkbox', () => {
     expect(onchange).toHaveBeenCalledOnce();
   });
 
-  it('applies a consumer mapping', () => {
+  it('applies an accent colour', () => {
     const { container } = render(Checkbox, {
-      consumer: 'website',
+      accent: '#6366f1',
       label: 'Include metadata',
     });
 
-    expect(container.firstElementChild).toHaveAttribute(
-      'data-mc-product',
-      'website',
-    );
+    expect(container.firstElementChild).toHaveStyle({
+      '--mc-colour-interactive': '#6366f1',
+    });
   });
 
   it('has no automatically detectable accessibility violations', async () => {

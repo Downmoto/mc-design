@@ -18,8 +18,9 @@
     min-inline-size: 0;
     min-block-size: 0;
     overflow: hidden;
+    border-radius: var(--mc-radius-2);
     color: var(--mc-colour-text-primary);
-    background: var(--mc-colour-background);
+    background: var(--mc-colour-surface);
   }
 
   @media (forced-colors: active) {

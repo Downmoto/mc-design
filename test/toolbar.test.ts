@@ -75,6 +75,30 @@ describe('Toolbar', () => {
     expect(remove).toHaveFocus();
   });
 
+  it('skips hidden groups and disabled native controls when updating the tab stop', async () => {
+    const { getByRole } = render(ToolbarExample);
+    const undo = getByRole('button', { name: 'Undo' });
+    const remove = getByRole('button', { name: 'Delete' });
+    const group = undo.closest('.mc-action-group')!;
+    group.setAttribute('hidden', '');
+    await Promise.resolve();
+    expect(remove.tabIndex).toBe(0);
+    expect(undo.tabIndex).toBe(-1);
+    group.removeAttribute('hidden');
+    undo.setAttribute('aria-disabled', 'true');
+    remove.focus();
+    await fireEvent.keyDown(remove, { key: 'ArrowRight' });
+    expect(remove).toHaveFocus();
+    expect(undo.tabIndex).toBe(-1);
+    undo.removeAttribute('aria-disabled');
+    group.setAttribute('style', 'display:none');
+    await fireEvent.keyDown(remove, { key: 'ArrowLeft' });
+    expect(remove).toHaveFocus();
+    group.removeAttribute('style');
+    await fireEvent.keyDown(remove, { key: 'ArrowLeft' });
+    expect(undo).toHaveFocus();
+  });
+
   it('has no automatically detectable accessibility violations', async () => {
     const { container } = render(ToolbarExample);
     const results = await axe.run(container, {

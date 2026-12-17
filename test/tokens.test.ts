@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import source from '../tokens/tokens.json';
 import {
   generateCss,
-  generateConsumerCss,
   validateTokenSource,
 } from '../scripts/generate-tokens.mjs';
 
@@ -43,54 +42,28 @@ describe('token source validation', () => {
     );
   });
 
-  it('registers consumer primary pairs and keeps the default neutral', () => {
+  it('uses the neutral palette in both themes', () => {
     const validated = validateTokenSource(source);
-
-    expect(validated.consumerRegistry.get('website')?.resolved.light).toBe(
-      '#2F6892',
-    );
-    expect(validated.consumerRegistry.get('website')?.resolved.dark).toBe(
-      '#4E8BB7',
-    );
-    expect(
-      validated.resolvedThemes.light.get('colour-interactive')?.value,
-    ).toBe('#050507');
-    expect(validated.resolvedThemes.dark.get('colour-interactive')?.value).toBe(
-      '#E8E1D2',
-    );
-    expect(validated.consumerRegistry.get('dithertool')?.resolved).toEqual({
-      light: '#506A4B',
-      dark: '#728E6D',
-    });
-    expect(validated.consumerRegistry.get('aetheltool')?.resolved).toEqual({
-      light: '#775591',
-      dark: '#9676AE',
-    });
-    expect(validated.consumerContrast).toHaveLength(12);
-    expect(
-      validated.consumerContrast.every((check) => check.ratio >= check.minimum),
-    ).toBe(true);
+    const css = generateCss(source, validated);
+    expect(css).not.toContain('data-mc-product');
+    for (const theme of ['light', 'dark'] as const) {
+      const tokens = validated.resolvedThemes[theme];
+      expect(tokens.get('colour-interactive')?.value).toBe(
+        tokens.get('colour-text-primary')?.value,
+      );
+      expect(tokens.get('colour-background')?.value).toBe(
+        theme === 'light' ? '#f8f9fa' : '#212529',
+      );
+    }
   });
 
-  it('maps consumer colours on components within light themes', () => {
-    const generatedCss = generateConsumerCss(validateTokenSource(source), 'mc');
-
-    expect(generatedCss).toContain(
-      "[data-mc-theme='light'] [data-mc-product='aetheltool']",
-    );
-    expect(generatedCss).toContain(
-      '--mc-colour-interactive: var(--mc-product-primary);',
-    );
-  });
-
-  it('keeps the documented consumer accent override available', () => {
-    const generatedCss = generateCss(source, validateTokenSource(source));
-
-    expect(generatedCss).toContain(
-      '--mc-colour-interactive: var(--mc-product-primary, var(--mc-brand-dark));',
-    );
-    expect(generatedCss).toContain(
-      '--mc-colour-interactive: var(--mc-product-primary, var(--mc-brand-light));',
+  it('rejects low contrast on raised surfaces', () => {
+    const invalid = structuredClone(source);
+    invalid.semantic.dark.find(
+      (t) => t.name === 'colour-surface-highest',
+    )!.value = '#ffffff';
+    expect(() => validateTokenSource(invalid)).toThrow(
+      /colour-text-primary on colour-surface-highest/,
     );
   });
 
@@ -116,27 +89,5 @@ describe('token source validation', () => {
     for (const colour of rawColours) {
       expect(componentStyles.toLowerCase()).not.toContain(colour);
     }
-  });
-
-  it('rejects active consumers with missing primary tokens', () => {
-    const invalid = structuredClone(source);
-    invalid.consumerRegistry.website.primaryTokens.light =
-      'colour-consumer-website-primary-missing';
-
-    expect(() => validateTokenSource(invalid)).toThrow(/must register light/);
-  });
-
-  it('rejects values assigned to a reserved consumer', () => {
-    const invalid = structuredClone(source);
-    (
-      invalid.consumerRegistry
-        .dithertool as typeof invalid.consumerRegistry.dithertool & {
-        reserved?: boolean;
-      }
-    ).reserved = true;
-
-    expect(() => validateTokenSource(invalid)).toThrow(
-      /reserved consumer "dithertool" must not have usable values/,
-    );
   });
 });

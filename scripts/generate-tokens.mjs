@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { contrastRatio } from '../src/lib/contrast.js';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -15,7 +16,7 @@ const outputPaths = {
 };
 
 const tokenNamePattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/;
-const consumerNamePattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+
 const referencePattern = /^\{([a-z][a-z0-9]*(?:-[a-z0-9]+)+)\}$/;
 
 const valuePatterns = {
@@ -131,30 +132,6 @@ function resolveTokens(tokens) {
   return resolved;
 }
 
-function relativeLuminance(hex) {
-  const channels = hex
-    .slice(1)
-    .match(/.{2}/g)
-    .map((channel) => Number.parseInt(channel, 16) / 255)
-    .map((channel) =>
-      channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
-    );
-
-  return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
-}
-
-function contrastRatio(foreground, background) {
-  const light = Math.max(
-    relativeLuminance(foreground),
-    relativeLuminance(background),
-  );
-  const dark = Math.min(
-    relativeLuminance(foreground),
-    relativeLuminance(background),
-  );
-  return (light + 0.05) / (dark + 0.05);
-}
-
 export function validateTokenSource(source) {
   if (source.schemaVersion !== 1) fail('schemaVersion must be 1');
   if (!/^[a-z][a-z0-9]*$/.test(source.prefix)) {
@@ -199,84 +176,6 @@ export function validateTokenSource(source) {
     dark: resolveTokens(new Map([...base, ...dark])),
   };
 
-  if (
-    !source.consumerRegistry ||
-    typeof source.consumerRegistry !== 'object' ||
-    Array.isArray(source.consumerRegistry)
-  ) {
-    fail('consumerRegistry must be an object');
-  }
-
-  const consumerRegistry = new Map();
-  for (const [id, consumer] of Object.entries(source.consumerRegistry)) {
-    if (!consumerNamePattern.test(id)) {
-      fail(`consumer registry has invalid identifier "${id}"`);
-    }
-    if (
-      !consumer ||
-      typeof consumer !== 'object' ||
-      typeof consumer.name !== 'string' ||
-      consumer.name.length === 0
-    ) {
-      fail(`consumer "${id}" must include a name`);
-    }
-    if (
-      !consumer.primaryTokens ||
-      typeof consumer.primaryTokens !== 'object' ||
-      Array.isArray(consumer.primaryTokens)
-    ) {
-      fail(`consumer "${id}" must register primary tokens`);
-    }
-
-    const reserved = consumer.reserved === true;
-    const primaryTokens = {};
-    const resolved = {};
-    for (const theme of ['light', 'dark']) {
-      const tokenName = consumer.primaryTokens[theme];
-      const expectedName = `colour-consumer-${id}-primary-${theme}`;
-      if (tokenName !== expectedName) {
-        fail(`consumer "${id}" must register ${theme} as "${expectedName}"`);
-      }
-
-      const target = resolvedGlobal.get(tokenName);
-      if (reserved) {
-        if (target) {
-          fail(`reserved consumer "${id}" must not have usable values`);
-        }
-      } else if (!target) {
-        fail(`consumer "${id}" references missing token "${tokenName}"`);
-      } else if (target.type !== 'colour') {
-        fail(`consumer "${id}" primary tokens must resolve to colours`);
-      } else {
-        resolved[theme] = target.value;
-      }
-      primaryTokens[theme] = tokenName;
-    }
-
-    consumerRegistry.set(id, {
-      name: consumer.name,
-      reserved,
-      primaryTokens,
-      resolved,
-    });
-  }
-
-  const website = consumerRegistry.get('website');
-  if (!website || website.reserved) {
-    fail('website must be an active registered consumer');
-  }
-  const defaultInteractiveTokens = {
-    light: 'brand-dark',
-    dark: 'brand-light',
-  };
-  for (const theme of ['light', 'dark']) {
-    const expected = `{${defaultInteractiveTokens[theme]}}`;
-    const semantic = theme === 'light' ? light : dark;
-    if (semantic.get('colour-interactive')?.value !== expected) {
-      fail(`${theme} colour-interactive must map to "${expected}" by default`);
-    }
-  }
-
   const checks = source.contrastChecks;
   if (!Array.isArray(checks) || checks.length === 0) {
     fail('contrastChecks must contain at least one check');
@@ -307,33 +206,6 @@ export function validateTokenSource(source) {
     }
   }
 
-  const consumerContrast = [];
-  const interactiveChecks = checks.filter(
-    (check) => check.foreground === 'colour-interactive',
-  );
-  for (const [id, consumer] of consumerRegistry) {
-    if (consumer.reserved) continue;
-    for (const theme of ['light', 'dark']) {
-      for (const check of interactiveChecks) {
-        const background = resolvedThemes[theme].get(check.background);
-        const ratio = contrastRatio(consumer.resolved[theme], background.value);
-        if (ratio + Number.EPSILON < check.minimum) {
-          fail(
-            `${id} ${theme} primary on ${check.background} is ${ratio.toFixed(2)}:1; ${check.minimum}:1 is required`,
-          );
-        }
-        consumerContrast.push({
-          consumer: id,
-          theme,
-          foreground: consumer.primaryTokens[theme],
-          background: check.background,
-          minimum: check.minimum,
-          ratio,
-        });
-      }
-    }
-  }
-
   return {
     foundation,
     global,
@@ -341,9 +213,7 @@ export function validateTokenSource(source) {
     resolvedFoundation,
     resolvedGlobal,
     resolvedThemes,
-    consumerRegistry,
     contrast,
-    consumerContrast,
   };
 }
 
@@ -364,45 +234,12 @@ function cssDeclarations(tokens, prefix) {
     .join('\n');
 }
 
-export function generateConsumerCss(validated, prefix) {
-  return [...validated.consumerRegistry.entries()]
-    .filter(([, consumer]) => !consumer.reserved)
-    .map(([id, consumer]) => {
-      const declarations = (
-        token,
-      ) => `  --${prefix}-product-primary: var(--${prefix}-${token});
-  --${prefix}-colour-interactive: var(--${prefix}-product-primary);`;
-      const dark = declarations(consumer.primaryTokens.dark);
-      const light = declarations(consumer.primaryTokens.light);
-      return `[data-mc-product='${id}'] {
-${dark}
-}
-
-[data-mc-product='${id}'][data-mc-theme='light'],
-[data-mc-theme='light'] [data-mc-product='${id}'] {
-${light}
-}
-
-@media (prefers-color-scheme: light) {
-  [data-mc-product='${id}'][data-mc-theme='system'],
-  [data-mc-theme='system'] [data-mc-product='${id}'] {
-${light
-  .split('\n')
-  .map((line) => `  ${line}`)
-  .join('\n')}
-  }
-}`;
-    })
-    .join('\n\n');
-}
-
 export function generateCss(source, validated) {
   const prefix = source.prefix;
   const foundation = cssDeclarations(validated.foundation, prefix);
   const global = cssDeclarations(validated.global, prefix);
   const dark = cssDeclarations(validated.themes.dark, prefix);
   const light = cssDeclarations(validated.themes.light, prefix);
-  const consumers = generateConsumerCss(validated, prefix);
   const reduced = [...validated.foundation.values()]
     .filter((token) => token.reducedValue !== undefined)
     .map(
@@ -440,7 +277,6 @@ ${light
   }
 }
 
-${consumers}
 
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -467,24 +303,6 @@ function generateTypescript(validated) {
   const global = objectFromResolved(validated.resolvedGlobal, globalNames);
   const light = objectFromResolved(validated.resolvedThemes.light, themeNames);
   const dark = objectFromResolved(validated.resolvedThemes.dark, themeNames);
-  const consumerRegistry = Object.fromEntries(
-    [...validated.consumerRegistry.entries()].map(([id, consumer]) => [
-      id,
-      consumer.reserved
-        ? {
-            name: consumer.name,
-            reserved: true,
-            primaryTokens: consumer.primaryTokens,
-          }
-        : {
-            name: consumer.name,
-            reserved: false,
-            primaryTokens: consumer.primaryTokens,
-            values: consumer.resolved,
-          },
-    ]),
-  );
-
   return `// Generated from tokens/tokens.json. Do not edit directly.
 export const foundationTokens = ${JSON.stringify(foundation, null, 2)} as const;
 
@@ -494,22 +312,14 @@ export const semanticTokens = ${JSON.stringify(
     2,
   )} as const;
 
-export const consumerRegistry = ${JSON.stringify(
-    consumerRegistry,
-    null,
-    2,
-  )} as const;
-
 export const tokens = {
   foundation: foundationTokens,
   semantic: semanticTokens,
-  consumerRegistry,
 } as const;
 
 export type FoundationTokenName = keyof typeof foundationTokens;
 export type GlobalSemanticTokenName = keyof typeof semanticTokens.global;
 export type ThemeTokenName = keyof typeof semanticTokens.light;
-export type ConsumerId = keyof typeof consumerRegistry;
 `;
 }
 
@@ -530,18 +340,6 @@ function generateDocumentation(source, validated) {
     (check) =>
       `| ${check.theme} | \`${check.foreground}\` | \`${check.background}\` | ${check.ratio.toFixed(2)}:1 | ${check.minimum}:1 |`,
   );
-  const consumerRows = [...validated.consumerRegistry.entries()].flatMap(
-    ([id, consumer]) =>
-      ['light', 'dark'].map(
-        (theme) =>
-          `| \`${id}\` | ${consumer.name} | ${consumer.reserved ? 'Reserved' : 'Active'} | ${theme} | \`${consumer.primaryTokens[theme]}\` |`,
-      ),
-  );
-  const consumerContrastRows = validated.consumerContrast.map(
-    (check) =>
-      `| \`${check.consumer}\` | ${check.theme} | \`${check.foreground}\` | \`${check.background}\` | ${check.ratio.toFixed(2)}:1 | ${check.minimum}:1 |`,
-  );
-
   return `# Token reference
 
 Generated from \`tokens/tokens.json\`. Edit the source and run
@@ -562,30 +360,6 @@ ${markdownTable(validated.themes.light, source.prefix)}
 ## Dark theme
 
 ${markdownTable(validated.themes.dark, source.prefix)}
-
-## Consumer primary override
-
-The neutral primary-text pair is the default mapping for
-\`--mc-colour-interactive\`. Registered active consumers map both
-\`--mc-product-primary\` and \`--mc-colour-interactive\` for each theme. Library
-components apply packaged mappings through their \`consumer\` prop or an
-inherited \`Consumer\` provider. Token-only integrations may use
-\`data-mc-product\` within the element that sets \`data-mc-theme\`.
-
-## Consumer registry
-
-Reserved identifiers are registry metadata. They have no values, fallbacks, or
-generated CSS properties.
-
-| Identifier | Consumer | Status | Theme | Primary token |
-|---|---|---|---|---|
-${consumerRows.join('\n')}
-
-## Consumer primary contrast verification
-
-| Consumer | Theme | Foreground | Background | Actual | Required |
-|---|---|---|---|---:|---:|
-${consumerContrastRows.join('\n')}
 
 ## Contrast verification
 

@@ -58,9 +58,9 @@
 </script>
 
 <script lang="ts">
+  import { useAccent } from '../../accent-context.svelte.js';
   import { flushSync, onMount, type Snippet } from 'svelte';
 
-  import type { ConsumerId } from '../../generated/tokens.js';
   import {
     setMenuContext,
     type MenuController,
@@ -72,7 +72,7 @@
   interface Props {
     children: Snippet;
     class?: string;
-    consumer?: ConsumerId;
+    accent?: string;
     getPosition: () => MenuPosition | undefined;
     getTrigger: () => HTMLElement | undefined;
     id: string;
@@ -93,7 +93,7 @@
   let {
     children,
     class: className = '',
-    consumer,
+    accent,
     getPosition,
     getTrigger,
     id,
@@ -161,7 +161,7 @@
     close,
     closeSubmenus,
     closeTree,
-    consumer: undefined,
+    accent: undefined,
     focusItem,
     registerSubmenu,
     size: 'standard',
@@ -170,7 +170,7 @@
   setMenuContext(controller);
 
   $effect(() => {
-    controller.consumer = consumer;
+    controller.accent = accent;
     controller.size = size;
   });
 
@@ -351,6 +351,7 @@
     if (document.activeElement !== item) item.focus({ preventScroll: true });
   }
 
+  const resolvedAccent = useAccent(() => accent);
   function handleToggle(event: Event): void {
     const state = (event as ToggleEvent).newState;
     if (state === 'closed' && open) {
@@ -365,7 +366,9 @@
   class={`mc-menu__content ${className}`.trim()}
   {id}
   data-mc-menu-surface
-  data-mc-product={consumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
   {role}
   tabindex="-1"
@@ -384,11 +387,6 @@
 
 <style>
   .mc-menu__content {
-    --mc-menu-divider-colour: color-mix(
-      in srgb,
-      var(--mc-colour-surface-highest) var(--mc-opacity-menu-separator),
-      transparent
-    );
     --mc-menu-item-inline-inset: var(--mc-space-2);
 
     position: fixed;
@@ -403,15 +401,18 @@
     padding: var(--mc-space-1);
     overflow: auto;
     color: var(--mc-colour-text-primary);
-    background: var(--mc-colour-surface-high);
+    background: var(--mc-colour-surface-highest);
     border: 0;
     border-radius: var(--mc-radius-1);
-    box-shadow: var(--mc-shadow-2);
     opacity: 1;
     transition:
       opacity var(--mc-motion-duration-standard) var(--mc-motion-easing-default),
       display var(--mc-motion-duration-standard) allow-discrete,
       overlay var(--mc-motion-duration-standard) allow-discrete;
+  }
+
+  .mc-menu__content[role='listbox'] {
+    background: var(--mc-colour-surface-low);
   }
 
   .mc-menu__content[data-size='compact'] {

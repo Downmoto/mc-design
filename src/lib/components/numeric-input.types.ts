@@ -1,7 +1,5 @@
 import type { HTMLInputAttributes } from 'svelte/elements';
 
-import type { ConsumerId } from '../generated/tokens.js';
-
 export type NumericInputSize = 'compact' | 'standard';
 
 type NativeNumericInputAttributes = Omit<
@@ -11,7 +9,7 @@ type NativeNumericInputAttributes = Omit<
 
 export type NumericInputProps = NativeNumericInputAttributes & {
   class?: string;
-  consumer?: ConsumerId;
+  accent?: string;
   description?: string;
   error?: string;
   label: string;

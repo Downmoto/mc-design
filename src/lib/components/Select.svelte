@@ -3,7 +3,7 @@
   import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
   import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import MenuSurface from './internal/MenuSurface.svelte';
   import type { MenuPosition } from './internal/menu-position.js';
   import type { MenuController } from './menu-context.js';
@@ -32,7 +32,7 @@
     'aria-invalid': ariaInvalid,
     children,
     class: className = '',
-    consumer,
+    accent,
     description = '',
     disabled = false,
     error = '',
@@ -44,8 +44,7 @@
     ...attributes
   }: SelectProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let controlId = $derived(id ?? `${generatedId}-control`);
   let labelId = $derived(`${controlId}-label`);
   let listboxId = $derived(`${controlId}-listbox`);
@@ -313,7 +312,9 @@
   class={`mc-select ${className}`.trim()}
   data-disabled={disabled || undefined}
   data-error={Boolean(error) || undefined}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
 >
   <label class="mc-select__label" id={labelId} for={controlId}>
@@ -395,7 +396,7 @@
     itemSelector="[data-mc-select-option]"
     manageFocus={false}
     labelledby={labelId}
-    consumer={resolvedConsumer}
+    accent={resolvedAccent.hex}
     {size}
     getTrigger={() => triggerElement}
     {getPosition}

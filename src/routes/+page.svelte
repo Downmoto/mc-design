@@ -8,7 +8,7 @@
   import ButtonPreview from './_components/previews/ButtonPreview.svelte';
   import CardPreview from './_components/previews/CardPreview.svelte';
   import CheckboxPreview from './_components/previews/CheckboxPreview.svelte';
-  import ConsumerPreview from './_components/previews/ConsumerPreview.svelte';
+  import AccentPreview from './_components/previews/AccentPreview.svelte';
   import DisclosurePreview from './_components/previews/DisclosurePreview.svelte';
   import DialogPreview from './_components/previews/DialogPreview.svelte';
   import EmptyStatePreview from './_components/previews/EmptyStatePreview.svelte';
@@ -46,7 +46,7 @@
     '/components/button': ButtonPreview,
     '/components/card': CardPreview,
     '/components/checkbox': CheckboxPreview,
-    '/components/consumer': ConsumerPreview,
+    '/components/accent': AccentPreview,
     '/components/disclosure': DisclosurePreview,
     '/components/dialog': DialogPreview,
     '/components/empty-state': EmptyStatePreview,

@@ -274,8 +274,7 @@ It uses the semantic surface without exterior spacing or dividing borders.
 
 ### Floating
 
-The Sidebar sits within application spacing and uses the approved surface,
-radius, and shadow tokens. It does not create new colour roles.
+The Sidebar sits within application spacing and uses the high surface and radius tokens. It does not create new colour roles.
 
 ### Inset
 
@@ -373,7 +372,7 @@ changing the saved desktop preference.
 | Active and focus state | `colour-interactive`                                                           |
 | Group and item spacing | `space-1` through `space-4`                                                    |
 | Floating radius        | `radius-2`                                                                     |
-| Floating elevation     | `shadow-1`                                                                     |
+| Floating surface       | `colour-surface-high`                                                          |
 | Focus width            | `border-width-emphasised`                                                      |
 | Motion                 | `motion-duration-direct`, `motion-duration-large`, and `motion-easing-default` |
 
@@ -392,7 +391,7 @@ The Sidebar workbench page must demonstrate:
 - controlled open state and trigger behaviour
 - narrow mobile presentation with focus restoration
 - long labels, long group lists, and content overflow
-- dark, light, registered consumer, reduced-motion, and forced-colour treatments
+- dark, light, custom accent, reduced-motion, and forced-colour treatments
 
 The catalogue preview uses an expanded attached Sidebar with one labelled
 group.

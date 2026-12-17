@@ -1,10 +1,12 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
 
+  import { useAccent } from '../accent-context.svelte.js';
   import { useSidebar } from './sidebar-context.js';
   import type { SidebarProps } from './sidebar.types.js';
 
   let {
+    accent,
     children,
     class: className = '',
     collapsible = 'offcanvas',
@@ -15,6 +17,7 @@
     ...attributes
   }: SidebarProps = $props();
 
+  const resolvedAccent = useAccent(() => accent);
   const sidebar = useSidebar();
   let asideElement = $state<HTMLElement>();
   let dialogElement = $state<HTMLDialogElement>();
@@ -94,7 +97,13 @@
 </script>
 
 {#snippet surface()}
-  <nav class="mc-sidebar__surface" aria-label={label}>
+  <nav
+    {@attach resolvedAccent.attach}
+    style:--mc-colour-interactive={resolvedAccent.hex}
+    style:--mc-colour-on-interactive={resolvedAccent.foreground}
+    class="mc-sidebar__surface"
+    aria-label={label}
+  >
     {@render children()}
   </nav>
 {/snippet}
@@ -178,8 +187,8 @@
   }
 
   .mc-sidebar[data-variant='floating'] .mc-sidebar__surface {
+    background: var(--mc-colour-surface-high);
     border-radius: var(--mc-radius-2);
-    box-shadow: var(--mc-shadow-1);
   }
 
   .mc-sidebar--mobile {
@@ -193,7 +202,6 @@
     padding: 0;
     background: transparent;
     border: 0;
-    box-shadow: none;
     transform: translateX(0);
     transition:
       transform var(--mc-motion-duration-large) var(--mc-motion-easing-default),
@@ -232,7 +240,6 @@
       color: CanvasText;
       background: Canvas;
       border-color: CanvasText;
-      box-shadow: none;
     }
 
     .mc-sidebar--mobile::backdrop {

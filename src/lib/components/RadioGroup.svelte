@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { RadioGroupProps } from './radio-group.types.js';
 
   const generatedId = $props.id();
@@ -8,7 +8,7 @@
     'aria-describedby': ariaDescribedby,
     'aria-invalid': ariaInvalid,
     class: className = '',
-    consumer,
+    accent,
     description = '',
     disabled = false,
     error = '',
@@ -22,8 +22,7 @@
     ...attributes
   }: RadioGroupProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let groupId = $derived(id ?? `${generatedId}-group`);
   let groupName = $derived(name ?? `${groupId}-option`);
   let message = $derived(error || description);
@@ -43,7 +42,9 @@
   aria-describedby={describedBy}
   data-disabled={disabled || undefined}
   data-error={Boolean(error) || undefined}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
 >
   <legend class="mc-radio-group__legend">
@@ -149,21 +150,18 @@
     inline-size: var(--mc-radio-group-circle-size);
     block-size: var(--mc-radio-group-circle-size);
     place-items: center;
-    background: var(--mc-colour-surface-high);
+    background: var(--mc-colour-choice-rest);
     border: 0;
     border-radius: 50%;
-    transition:
-      background-color var(--mc-motion-duration-direct)
-        var(--mc-motion-easing-default),
-      box-shadow var(--mc-motion-duration-direct)
-        var(--mc-motion-easing-default);
+    transition: background-color var(--mc-motion-duration-direct)
+      var(--mc-motion-easing-default);
   }
 
   .mc-radio-group__dot {
     display: none;
     inline-size: var(--mc-radio-group-dot-size);
     block-size: var(--mc-radio-group-dot-size);
-    background: var(--mc-colour-background);
+    background: var(--mc-colour-on-interactive);
     border-radius: 50%;
   }
 

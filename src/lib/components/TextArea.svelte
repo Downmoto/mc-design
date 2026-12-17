@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { TextAreaProps } from './text-area.types.js';
 
   const generatedId = $props.id();
@@ -8,7 +8,7 @@
     'aria-describedby': ariaDescribedby,
     'aria-invalid': ariaInvalid,
     class: className = '',
-    consumer,
+    accent,
     description = '',
     disabled = false,
     error = '',
@@ -22,8 +22,7 @@
     ...attributes
   }: TextAreaProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let controlId = $derived(id ?? `${generatedId}-control`);
   let resolvedRows = $derived(rows ?? (size === 'compact' ? 2 : 4));
   let message = $derived(error || description);
@@ -39,7 +38,9 @@
   class={`mc-text-area ${className}`.trim()}
   data-disabled={disabled || undefined}
   data-error={Boolean(error) || undefined}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-readonly={readonly || undefined}
   data-size={size}
 >

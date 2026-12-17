@@ -1,7 +1,7 @@
 <script lang="ts">
   import XIcon from 'phosphor-svelte/lib/XIcon';
 
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import Button from './Button.svelte';
   import type { DialogProps } from './dialog.types.js';
 
@@ -14,7 +14,7 @@
   let {
     children,
     class: className = '',
-    consumer,
+    accent,
     description,
     dismissible = true,
     footer,
@@ -26,8 +26,7 @@
     ...attributes
   }: DialogProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let dialogElement: HTMLDialogElement;
   let returnFocus: HTMLElement | null = null;
   let titleId = $derived(`${generatedId}-title`);
@@ -105,7 +104,9 @@
   {...attributes}
   bind:this={dialogElement}
   class={`mc-dialog ${className}`.trim()}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
   aria-describedby={description ? descriptionId : undefined}
   aria-labelledby={titleId}
@@ -128,7 +129,7 @@
         <Button
           appearance="ghost"
           class="mc-dialog__dismiss"
-          consumer={resolvedConsumer}
+          accent={resolvedAccent.hex}
           size="icon"
           title="Close dialog"
           aria-label="Close dialog"
@@ -165,7 +166,6 @@
     background: var(--mc-colour-surface-highest);
     border: 0;
     border-radius: var(--mc-radius-3);
-    box-shadow: var(--mc-shadow-3);
     opacity: 1;
     transform: translateY(0);
     transition:

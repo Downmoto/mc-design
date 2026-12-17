@@ -34,9 +34,9 @@ describe('Disclosure', () => {
     expect(getByText('Project content')).toBeVisible();
   });
 
-  it('supports compact sizing, consumer mapping, and native attributes', () => {
+  it('supports compact sizing, accent colour, and native attributes', () => {
     const { container } = render(DisclosureExample, {
-      consumer: 'website',
+      accent: '#6366f1',
       size: 'compact',
     });
     const disclosure = container.querySelector('details');
@@ -44,7 +44,7 @@ describe('Disclosure', () => {
     expect(disclosure).toHaveClass('custom-disclosure');
     expect(disclosure).toHaveAttribute('data-example', 'project');
     expect(disclosure).toHaveAttribute('data-size', 'compact');
-    expect(disclosure).toHaveAttribute('data-mc-product', 'website');
+    expect(disclosure).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
   });
 
   it('has no automatically detectable accessibility violations', async () => {

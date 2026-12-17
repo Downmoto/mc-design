@@ -51,7 +51,7 @@ describe('Dialog', () => {
 
   it('supports non-dismissible presentation and native attributes', async () => {
     const { container, getByRole, queryByRole } = render(DialogExample, {
-      consumer: 'website',
+      accent: '#6366f1',
       dismissible: false,
       size: 'large',
     });
@@ -63,7 +63,7 @@ describe('Dialog', () => {
 
     expect(dialog).toHaveClass('custom-dialog');
     expect(dialog).toHaveAttribute('data-example', 'preview');
-    expect(dialog).toHaveAttribute('data-mc-product', 'website');
+    expect(dialog).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
     expect(dialog).toHaveAttribute('data-size', 'large');
     expect(dialog).toHaveAttribute('open');
     expect(cancel.defaultPrevented).toBe(true);

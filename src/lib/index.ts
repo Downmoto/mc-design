@@ -11,11 +11,9 @@ export {
 } from './theme.js';
 
 export {
-  consumerRegistry,
   foundationTokens,
   semanticTokens,
   tokens,
-  type ConsumerId,
   type FoundationTokenName,
   type GlobalSemanticTokenName,
   type ThemeTokenName,
@@ -275,8 +273,8 @@ export {
 export { default as EmptyState } from './components/EmptyState.svelte';
 export type { EmptyStateProps } from './components/empty-state.types.js';
 
-export { default as Consumer } from './components/Consumer.svelte';
-export { type ConsumerProps } from './components/consumer.types.js';
+export { default as Accent } from './components/Accent.svelte';
+export { type AccentProps } from './components/accent.types.js';
 
 export { default as Scrollbar } from './components/Scrollbar.svelte';
 export { type ScrollbarProps } from './components/scrollbar.types.js';

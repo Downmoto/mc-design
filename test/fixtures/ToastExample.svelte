@@ -4,7 +4,7 @@
   import { Toast, type ToastProps } from '#lib/index.js';
 
   let {
-    consumer,
+    accent,
     dismissible = true,
     size = 'standard',
     timeout = 0,
@@ -12,7 +12,7 @@
     withIcon = false,
   }: Pick<
     ToastProps,
-    'consumer' | 'dismissible' | 'size' | 'timeout' | 'tone'
+    'accent' | 'dismissible' | 'size' | 'timeout' | 'tone'
   > & {
     withIcon?: boolean;
   } = $props();
@@ -26,7 +26,7 @@
 <Toast
   class="custom-toast"
   data-example="saved"
-  {consumer}
+  {accent}
   {dismissible}
   leadingIcon={withIcon ? successIcon : undefined}
   onclose={() => (closeCount += 1)}

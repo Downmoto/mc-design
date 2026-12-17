@@ -114,7 +114,7 @@
         <li>Enter or Space confirms an option and Escape closes the listbox</li>
         <li>Description and error text are connected with aria-describedby</li>
         <li>Errors set aria-invalid and are announced politely</li>
-        <li>The required indicator follows the active consumer colour</li>
+        <li>The required indicator follows the active accent colour</li>
       </Typography>
     </div>
   </div>

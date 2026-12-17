@@ -4,7 +4,7 @@ import axe from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Button } from '../src/lib/index.js';
-import ConsumerButton from './fixtures/ConsumerButton.svelte';
+import AccentButton from './fixtures/AccentButton.svelte';
 
 const label = createRawSnippet(() => ({
   render: () => '<span>Save changes</span>',
@@ -18,42 +18,41 @@ describe('Button', () => {
     expect(button).toHaveAttribute('type', 'button');
     expect(button).toHaveAttribute('data-appearance', 'primary');
     expect(button).toHaveAttribute('data-size', 'standard');
-    expect(button).not.toHaveAttribute('data-mc-product');
+    expect(button.style.getPropertyValue('--mc-colour-interactive')).toBe('');
     expect(button).toBeEnabled();
   });
 
-  it('applies a consumer from its prop', () => {
+  it('applies an accent from its prop', () => {
     const { getByRole } = render(Button, {
       children: label,
-      consumer: 'dithertool',
+      accent: '#0d9488',
     });
 
-    expect(getByRole('button', { name: 'Save changes' })).toHaveAttribute(
-      'data-mc-product',
-      'dithertool',
-    );
+    expect(getByRole('button', { name: 'Save changes' })).toHaveStyle({
+      '--mc-colour-interactive': '#0d9488',
+    });
   });
 
-  it('inherits a consumer and allows its prop to override it', () => {
-    const inherited = render(ConsumerButton, { consumer: 'website' });
+  it('inherits an accent and allows its prop to override it', () => {
+    const inherited = render(AccentButton, { accent: '#6366f1' });
     for (const control of [
       ...inherited.getAllByRole('button'),
       inherited.getByRole('link'),
     ]) {
-      expect(control).toHaveAttribute('data-mc-product', 'website');
+      expect(control).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
     }
     inherited.unmount();
 
-    const overridden = render(ConsumerButton, {
-      buttonConsumer: 'aetheltool',
-      consumer: 'website',
+    const overridden = render(AccentButton, {
+      buttonAccent: '#af45df',
+      accent: '#6366f1',
     });
     expect(
       overridden.getByRole('button', { name: 'Save changes' }),
-    ).toHaveAttribute('data-mc-product', 'aetheltool');
-    expect(
-      overridden.getByRole('button', { name: 'Add item' }),
-    ).toHaveAttribute('data-mc-product', 'website');
+    ).toHaveStyle({ '--mc-colour-interactive': '#af45df' });
+    expect(overridden.getByRole('button', { name: 'Add item' })).toHaveStyle({
+      '--mc-colour-interactive': '#6366f1',
+    });
   });
 
   it('renders an anchor when a destination is provided', async () => {

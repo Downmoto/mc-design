@@ -52,7 +52,7 @@
   }
 
   .mc-typography[data-variant='h1'] {
-    font-family: var(--mc-typography-brand-heading-family);
+    font-family: var(--mc-typography-body-family);
     font-size: var(--mc-typography-brand-heading-size);
     font-weight: var(--mc-typography-brand-heading-weight);
     line-height: var(--mc-typography-brand-heading-line-height);

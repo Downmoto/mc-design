@@ -4,13 +4,13 @@
   import { Alert, type AlertProps } from '#lib/index.js';
 
   let {
-    consumer,
+    accent,
     role,
     size = 'standard',
     title = 'Project updated',
     tone = 'neutral',
     withIcon = false,
-  }: Pick<AlertProps, 'consumer' | 'role' | 'size' | 'title' | 'tone'> & {
+  }: Pick<AlertProps, 'accent' | 'role' | 'size' | 'title' | 'tone'> & {
     withIcon?: boolean;
   } = $props();
 </script>
@@ -20,7 +20,7 @@
 <Alert
   class="custom-alert"
   data-example="project"
-  {consumer}
+  {accent}
   leadingIcon={withIcon ? infoIcon : undefined}
   {role}
   {size}

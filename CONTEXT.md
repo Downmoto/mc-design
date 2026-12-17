@@ -65,63 +65,29 @@ Use four layers:
 1. Foundation tokens hold approved raw values.
 2. Semantic tokens assign meaning within light and dark themes.
 3. Component tokens provide narrower roles when a shared component requires them.
-4. Consumer themes map documented semantic interactive and accent roles to their registered primary pair.
+4. Accent overrides map a hex colour to interactive roles and select a foreground for filled controls.
 
 Rules:
 
 - Components reference semantic or component tokens.
 - Consumer formats are generated from one version-controlled structured source.
-- Expose consumer selection through component `consumer` props and the DOM-free `Consumer` provider. Keep generated data attributes internal to the library.
+- Expose accent selection through component `accent` props and the DOM-free `Accent` provider.
 - Keep direct token overrides available as optional fine-grained control.
 - Add a token for a recurring need, semantic distinction, or documented accessibility requirement.
 - Keep product overrides limited to documented semantic roles.
 - Product repositories consume packaged outputs and do not depend on the MemoryCore operations wiki.
 
-## Core foundation colours
+## Tonal surfaces and accents
 
-| Token                 | Value     | Role                            |
-| --------------------- | --------- | ------------------------------- |
-| `brand-dark`          | `#050507` | Default dark background         |
-| `brand-dark-surface`  | `#1C1A20` | Secondary dark surface          |
-| `brand-dark-neutral`  | `#2D2D2D` | Neutral dark surface            |
-| `brand-light`         | `#E8E1D2` | Default light foreground        |
-| `brand-light-surface` | `#F3EBDD` | Alternate light background      |
-| `brand-warm-muted`    | `#B8AE9D` | Muted warm foreground           |
-| `brand-cool-muted`    | `#8C8791` | Muted cool foreground or accent |
+The December 2026 redesign uses the nine neutral steps in [the token reference](docs/tokens.md).
+Five surface levels in each theme use those steps and intermediate shades.
+Base anchors the page, low groups related content, default holds cards and panels,
+high defines fields, and highest distinguishes overlays and focused fields.
 
-## Consumer primary colours and website contexts
-
-Consumer primary pairs use `colour-consumer-{consumer}-primary-{theme}`. Include approved values in generated token outputs.
-
-| Token                                            | Value     | Role                                                                   |
-| ------------------------------------------------ | --------- | ---------------------------------------------------------------------- |
-| `colour-consumer-website-primary-light`          | `#2F6892` | Website primary in the light theme                                     |
-| `colour-consumer-website-primary-dark`           | `#4E8BB7` | Website primary in the dark theme                                      |
-| `colour-consumer-dithertool-primary-light`       | `#506A4B` | DitherTool primary in the light theme                                  |
-| `colour-consumer-dithertool-primary-dark`        | `#728E6D` | DitherTool primary in the dark theme                                   |
-| `colour-consumer-aetheltool-primary-light`       | `#775591` | AethelTool primary in the light theme                                  |
-| `colour-consumer-aetheltool-primary-dark`        | `#9676AE` | AethelTool primary in the dark theme                                   |
-| `colour-consumer-website-supporting-pale-blue`   | `#D3DAE0` | Website supporting field and high-contrast content on dark backgrounds |
-| `colour-consumer-website-resource-primary-light` | `#1547D2` | Resource context primary in the light theme                            |
-| `colour-consumer-website-resource-primary-dark`  | `#6D98FF` | Resource context primary in the dark theme                             |
-
-Use the website consumer pair for default website interactions. Use the Resource pair only within approved Resource contexts. Do not use light-theme primary values as small text on `brand-dark`; use the corresponding dark-theme token.
-
-## Semantic colours
-
-| Token                   | Light theme | Dark theme | Purpose                                            |
-| ----------------------- | ----------- | ---------- | -------------------------------------------------- |
-| `colour-background`     | `#F3EBDD`   | `#050507`  | Root background                                    |
-| `colour-surface`        | `#E8E1D2`   | `#1C1A20`  | Panels, cards, menus, and grouped regions          |
-| `colour-text-primary`   | `#050507`   | `#E8E1D2`  | Primary text and neutral icons                     |
-| `colour-text-secondary` | `#2D2D2D`   | `#B8AE9D`  | Supporting text and neutral icons                  |
-| `colour-border`         | `#2D2D2D`   | `#8C8791`  | Meaningful boundaries and separators               |
-| `colour-interactive`    | `#050507`   | `#E8E1D2`  | Links, active controls, focus, and selected states |
-| `colour-success`        | `#215C38`   | `#7FC99A`  | Successful or valid state                          |
-| `colour-warning`        | `#6B4A00`   | `#E5B968`  | Caution or required attention                      |
-| `colour-danger`         | `#8F2525`   | `#E08383`  | Errors, destructive actions, or critical failure   |
-
-Without a consumer theme, `colour-interactive` uses the neutral primary-text pair. Each consumer theme maps `colour-interactive` and other documented accent roles to its approved primary pair. Shared neutral and status colours remain consistent. Resource-specific interaction roles may map to the approved website Resource pair without registering another consumer.
+Product colours remain available as foundation values. Interactive roles default
+to neutral. A component accent overrides the nearest `Accent` provider.
+Preserve the supplied hex value and warn when it has low contrast. Check each
+custom accent in context before release.
 
 Contrast requirements:
 
@@ -138,8 +104,8 @@ The root size is 16 px.
 | --------------- | --------------------- | ----: | -------: | -----: | ----------: |
 | Display         | Manufacturing Consent | 64 px |     4rem |    400 |         1.0 |
 | Brand heading 1 | Space Mono            | 48 px |     3rem |    700 |         1.1 |
-| Page title      | Space Mono            | 32 px |     2rem |    700 |         1.2 |
-| Section title   | Manufacturing Consent | 32 px |     2rem |    400 |         1.2 |
+| Page title      | Roboto                | 32 px |     2rem |    700 |         1.2 |
+| Section title   | Roboto                | 20 px |  1.25rem |    700 |         1.2 |
 | Body            | Roboto                | 16 px |     1rem |    400 |         1.5 |
 | Label           | Roboto                | 14 px | 0.875rem |    500 |         1.4 |
 | Caption         | Roboto                | 12 px |  0.75rem |    400 |         1.4 |
@@ -153,10 +119,10 @@ Approved weights:
 
 Typography rules:
 
-- Use Manufacturing Consent for short website hero phrases, display statements, major editorial moments, and prominent Tool section titles.
+- Use Manufacturing Consent for short website hero phrases, display statements and major editorial moments.
 - Do not use Manufacturing Consent for controls, navigation, long titles, or body copy.
-- Use Space Mono for page titles, code, measurements, and aligned technical data.
-- Use Roboto for body copy, controls, labels, and supporting interface text.
+- Use Space Mono for brand headings, code, measurements, and aligned technical data.
+- Use Roboto for interface headings, body copy, controls, labels, and supporting interface text.
 - Applications may define responsive type scales while preserving these roles and usage limits.
 - Keep editable web form controls at 16 px or larger.
 - Do not set interface text below 12 px.
@@ -231,33 +197,22 @@ Responsive layout:
 
 Centre the fluid container and cap it at 1,280 px. `clamp(24px, 5vw, 48px)` may be used for continuous page margins.
 
-## Borders, radius, shadow, and layers
+## Surfaces, radius and layers
 
-Border widths:
+Use tonal changes for depth and a 2 px contrasting focus outline.
+Retain system boundaries in forced colours.
 
-- Default boundaries: 1 px.
-- Selected and emphasised boundaries: 2 px.
-- Focus uses the component boundary with a theme-contrasting 75% opacity shadow
-  that fades out from it.
-
-| Token           |                          Value | Typical use                                   |
-| --------------- | -----------------------------: | --------------------------------------------- |
-| `radius-0`      |                              0 | Internal geometric details and canvas content |
-| `radius-1`      |                           8 px | Controls and compact containers               |
-| `radius-2`      |                          16 px | Panels, cards, menus, and popovers            |
-| `radius-3`      |                          24 px | Dialogs and large framing containers          |
-| `shadow-1`      |   `0 2px 8px rgb(0 0 0 / 24%)` | Slightly raised controls and local overlays   |
-| `shadow-2`      |  `0 8px 24px rgb(0 0 0 / 32%)` | Menus, popovers, and elevated panels          |
-| `shadow-3`      | `0 16px 48px rgb(0 0 0 / 40%)` | Dialogs and major temporary surfaces          |
-| `layer-base`    |                              0 | Normal document flow                          |
-| `layer-sticky`  |                            100 | Sticky interface regions                      |
-| `layer-overlay` |                            200 | Menus and popovers                            |
-| `layer-modal`   |                            300 | Dialogs and modal backdrops                   |
-| `layer-toast`   |                            400 | Time-sensitive notifications                  |
-
-Use elevation shadows to communicate depth. Focus shadows may identify active
-flat controls. Do not apply elevation shadows to flat controls, text, icons, or
-decorative elements.
+| Token           | Value | Typical use                                   |
+| --------------- | ----: | --------------------------------------------- |
+| `radius-0`      |     0 | Internal geometric details and canvas content |
+| `radius-1`      |  6 px | Controls and compact containers               |
+| `radius-2`      | 10 px | Panels, cards, menus, and popovers            |
+| `radius-3`      | 14 px | Dialogs and large framing containers          |
+| `layer-base`    |     0 | Normal document flow                          |
+| `layer-sticky`  |   100 | Sticky interface regions                      |
+| `layer-overlay` |   200 | Menus and popovers                            |
+| `layer-modal`   |   300 | Dialogs and modal backdrops                   |
+| `layer-toast`   |   400 | Time-sensitive notifications                  |
 
 Functional masks and fades may use approved colours and transparency. Primary buttons may use a simple brightness filter for hover feedback. Keep computational textures, dithering, blend modes, decorative display effects, and editorial imagery in consumer compositions. Do not apply those decorative treatments to controls, body text, logos, or information-critical content.
 
@@ -305,14 +260,14 @@ Every interactive component defines each applicable state:
 
 | State         | Treatment and behaviour                                                |
 | ------------- | ---------------------------------------------------------------------- |
-| Default       | Neutral surface and a 1 px boundary where needed                       |
-| Hover         | Surface or border change over 100 ms without layout movement           |
-| Focus-visible | Flush 2 px theme-contrasting outline                                   |
-| Active        | Stronger surface or border while pressed                               |
+| Default       | Neutral surface                                                        |
+| Hover         | Surface change over 100 ms without layout movement                     |
+| Focus-visible | Visible 2 px theme-contrasting outline                                 |
+| Active        | Stronger surface while pressed                                         |
 | Selected      | Interactive colour paired with text, an icon, or a checkmark           |
 | Disabled      | Muted treatment with no hover or active response                       |
 | Loading       | Preserve dimensions and label, add progress, prevent repeat activation |
-| Error         | Danger border with nearby recovery text and an icon where useful       |
+| Error         | Danger tint with nearby recovery text and an icon where useful         |
 
 Keyboard conventions:
 
@@ -395,7 +350,6 @@ Shared component contract:
 ## Open questions
 
 - Component API conventions as approved components are introduced.
-- Visual-regression tooling when interactive components provide useful scenarios.
 - Release automation and timing.
 - Desktop shell and platform packaging, to be addressed when Tool development resumes.
 

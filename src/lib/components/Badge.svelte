@@ -1,25 +1,26 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { BadgeProps } from './badge.types.js';
 
   let {
     children,
     class: className = '',
-    consumer,
+    accent,
     leadingIcon,
     size = 'standard',
     tone = 'neutral',
     ...attributes
   }: BadgeProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
 </script>
 
 <span
   {...attributes}
   class={`mc-badge ${className}`.trim()}
-  data-mc-product={resolvedConsumer}
+  {@attach resolvedAccent.attach}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
   data-tone={tone}
 >

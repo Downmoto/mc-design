@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getConsumerContext } from '../consumer-context.js';
+  import { useAccent } from '../accent-context.svelte.js';
   import type { TabsProps } from './tabs.types.js';
 
   const generatedId = $props.id();
@@ -7,7 +7,7 @@
   let {
     children,
     class: className = '',
-    consumer,
+    accent,
     id,
     label,
     size = 'standard',
@@ -16,8 +16,7 @@
     ...attributes
   }: TabsProps = $props();
 
-  const inheritedConsumer = getConsumerContext();
-  let resolvedConsumer = $derived(consumer ?? inheritedConsumer?.());
+  const resolvedAccent = useAccent(() => accent);
   let groupId = $derived(id ?? `${generatedId}-tabs`);
   let tabElements = $state<HTMLButtonElement[]>([]);
   let enabledIndices = $derived(
@@ -67,10 +66,16 @@
   {...attributes}
   class={`mc-tabs ${className}`.trim()}
   id={groupId}
-  data-mc-product={resolvedConsumer}
+  style:--mc-colour-interactive={resolvedAccent.hex}
+  style:--mc-colour-on-interactive={resolvedAccent.foreground}
   data-size={size}
 >
-  <div class="mc-tabs__list" role="tablist" aria-label={label}>
+  <div
+    {@attach resolvedAccent.attach}
+    class="mc-tabs__list"
+    role="tablist"
+    aria-label={label}
+  >
     {#each tabs as tab, index (tab.value)}
       <button
         bind:this={tabElements[index]}
@@ -115,32 +120,40 @@
     display: flex;
     min-inline-size: 0;
     overflow-x: auto;
+    padding: var(--mc-space-1);
+    gap: var(--mc-space-1);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    background: var(--mc-colour-surface-high);
+    border-radius: var(--mc-radius-2);
   }
 
   .mc-tabs__tab {
     flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
     padding-block: 0;
+    padding-inline: var(--mc-space-3);
     color: var(--mc-colour-text-secondary);
     background: transparent;
     border: 0;
     border-radius: var(--mc-radius-1);
     cursor: pointer;
-    transition:
-      color var(--mc-motion-duration-direct) var(--mc-motion-easing-default),
-      background-color var(--mc-motion-duration-direct)
-        var(--mc-motion-easing-default);
   }
 
-  .mc-tabs__tab:hover:not(:disabled) {
+  .mc-tabs[data-size='compact'] .mc-tabs__tab {
+    padding-inline: var(--mc-space-2);
+  }
+
+  .mc-tabs__tab[aria-selected='false']:hover:not(:disabled) {
     color: var(--mc-colour-text-primary);
     background: var(--mc-colour-surface-low);
   }
 
   .mc-tabs__tab[aria-selected='true'] {
-    color: var(--mc-colour-interactive);
-    background: var(--mc-colour-surface);
-    text-decoration: underline var(--mc-border-width-emphasised);
-    text-underline-offset: var(--mc-space-1);
+    color: var(--mc-colour-on-interactive);
+    background: var(--mc-colour-interactive);
   }
 
   .mc-tabs__panel {
@@ -150,7 +163,7 @@
 
   .mc-tabs__panel:focus-visible {
     outline: var(--mc-border-width-emphasised) solid
-      var(--mc-colour-interactive);
+      var(--mc-colour-text-primary);
     outline-offset: var(--mc-space-1);
   }
 
