@@ -1,64 +1,34 @@
-# MemoryCore design-library instructions
+# MemoryCore design library
 
-## Purpose
+MemoryCore maintains `@memorycore/design` for memorycore.dev, DitherTool and
+AethelTool. The [README](README.md) covers setup, usage and distribution.
 
-This repository implements MemoryCore's shared design tokens and Svelte components as `@memorycore/design`. Read `CONTEXT.md` before making design or architecture decisions. Follow `PLAN.md` for the current implementation sequence.
+## Repository layout
 
-## Product role
+- `src/lib` contains the Svelte 5 library. Export public components, helpers and types through `src/lib/index.ts`. Keep package entry points in sync with `package.json`.
+- `src/routes` contains the static SvelteKit workbench. Use the library directly in previews and App scenes. Keep product layouts, route data and demo state outside the package.
+- For a new component, add its route under `src/routes/components`, register it in `src/routes/_components/catalogue.ts` and connect its preview in `src/routes/+page.svelte`. Include examples, states, accessibility guidance and API details.
+- Keep changes focused. Preserve unrelated edits and clarify material changes to scope, architecture or public APIs.
 
-- The library serves memorycore.dev first, followed by DitherTool and AethelTool.
-- Svelte is the approved interface framework.
-- The package name is `@memorycore/design`.
-- `@mc-design/react` is a legacy predecessor and does not define the replacement architecture.
-- MemoryCore Brand Style Guide 1.2.0 and Unified Product Design Guide 1.1.0 govern visual and interaction decisions.
-- Product-specific Tool workspace patterns remain deferred.
+## Design and implementation
 
-## Implementation rules
+- Edit `tokens/tokens.json`, run `npm run tokens:generate` and commit the generated CSS, TypeScript and [token reference](docs/tokens.md) together. Use lowercase kebab-case names in the form `category-role-variant`, with any scope after the category.
+- Use semantic tokens for component styles. Introduce a component token only when a shared role is insufficient. Put shared rules in `src/lib/styles.css` and component-specific styles in the Svelte file.
+- Use tonal surfaces for depth. Reserve outlines and boundaries for focus, accessibility and forced colours. Keep dimensions stable across hover, selection, loading and error states.
+- Support dark, light and system settings. Default to dark and follow system changes when selected. Verify both themes independently.
+- Interactive colours default to neutral. Use the existing accent helpers for hex overrides and inheritance from the nearest `Accent`. Preserve valid low-contrast colours and warn in the console. Keep product colours available as foundation tokens.
+- Prefer native controls and established keyboard behaviour. Keep labels visible and clickable, with hover feedback on the control. Give icon-only actions accessible names and tooltips. Use regular Phosphor icons by default and filled icons for active states.
 
-- Implement foundation tokens before shared components.
-- Keep one version-controlled structured token source and generate consumer formats from it.
-- Use semantic tokens inside components. Do not duplicate foundation values or add raw design values to component styles.
-- Use lowercase kebab-case token names in the form `category-role-variant`; registered scopes appear after the category.
-- Support dark, light, and system theme settings. Dark is the default when no preference has been stored.
-- Register consumer primaries through `colour-consumer-{consumer}-primary-{theme}` and map them through documented semantic roles.
-- Include the approved website, DitherTool, and AethelTool consumer-primary colours and website contextual colours in generated token outputs.
-- Add component tokens only when a shared component needs a narrower semantic role.
-- Reuse and extend shared component styles in `src/lib/styles.css`; keep component files limited to styles unique to that component.
-- Add components and variants when an approved design or a real consumer requires them.
-- Implement the website-required shared-component baseline before broader Tool-oriented MVB components.
-- Keep website shells, page templates, route-aware wrappers, editorial treatments, and page compositions outside this package.
-- Prefer native semantic controls and established keyboard behaviour.
-- Preserve component dimensions across loading, error, and selected states.
-- Do not add a React compatibility layer without a new approved decision.
-- Keep repository location, registry, build tooling, testing tooling, and desktop-shell choices visible until explicitly decided.
+## Accessibility and verification
 
-## Quality requirements
+- Target WCAG 2.2 AA. Maintain 4.5:1 contrast for normal text and 3:1 for large text, meaningful graphics, controls and focus indicators. Pair colour with a supporting cue and provide a visible 2 px focus outline.
+- Keep pointer targets at least 24 × 24 CSS px and prefer 44 × 44 for touch. Check 200% text scaling, 320 CSS px reflow and forced colours. Under reduced motion, remove movement and non-essential loops and limit fades to 100 ms.
+- Cover relevant states, accessible names, keyboard interaction and focus restoration in `test/` with Vitest, Testing Library and axe-core. Treat accessibility and primary workflow failures as release blockers.
+- Run `npm run check` for token consistency, formatting, type checks, tests, packaging and the static build. Run `npm run test:visual` separately for UI changes. Review screenshot differences before updating baselines.
 
-- Target WCAG 2.2 Level AA.
-- Meet the approved contrast, target-size, focus, reduced-motion, reflow, and high-contrast rules in `CONTEXT.md`.
-- Test applicable states, keyboard behaviour, accessible names, and focus management for every component.
-- Verify dark and light themes independently.
-- Treat failures that block an accessibility requirement or primary workflow as release blockers.
+## Writing and Git
 
-## Collaboration
-
-- When ambiguity could materially change scope, architecture, or the public API, ask for clarification.
-- Make progress autonomously when a choice is safe, reversible, and local to the current implementation.
-- Preserve unrelated changes and prefer focused, maintainable solutions.
-- Treat this context pack as a dated snapshot. Request updated MemoryCore context when it may be stale.
-- Do not make this repository depend directly on the private MemoryCore operations wiki.
-
-## Writing
-
-- Use Canadian spelling.
-- Refer to the organisation as `MemoryCore`; avoid `we`, `us`, and `our` as substitutes.
-- Use sentence case in interface copy.
-- Omit terminal punctuation from headings, navigation, buttons, labels, status text, and brief callouts.
-- Avoid corrective contrast constructions that negate one framing in favour of another.
-- Do not use em dashes.
-
-## Git
-
-- Use Conventional Commit messages with one of: `fix:`, `feat:`, `build:`, `chore:`, `ci:`, `docs:`, `style:`, `refactor:`, `perf:`, or `test:`.
-- Prefix branch names by intent, usually `feat/`, `refactor/`, or `docs/`.
-- Prefer descriptive branch names such as `feat/add-foundation-tokens`.
+- Use Canadian spelling and sentence case. Refer to the organisation as MemoryCore. Omit terminal punctuation from headings, navigation, buttons, labels, status text and brief callouts.
+- Avoid em dashes and corrective contrasts.
+- Use Conventional Commits with `fix:`, `feat:`, `build:`, `chore:`, `ci:`, `docs:`, `style:`, `refactor:`, `perf:`, `test:`.
+- Prefix branches by intent, such as `feat/add-selection-combinators`, `refactor/` or `docs/`.

@@ -336,6 +336,15 @@ function markdownTable(tokens, prefix) {
 }
 
 function generateDocumentation(source, validated) {
+  const { light, dark } = validated.resolvedThemes;
+  const surfaces = [...validated.themes.light.keys()]
+    .filter(
+      (name) => name === 'colour-surface' || name.startsWith('colour-surface-'),
+    )
+    .map(
+      (name) =>
+        `| \`--${source.prefix}-${name}\` | \`${light.get(name).value}\` | \`${dark.get(name).value}\` |`,
+    );
   const contrastRows = validated.contrast.map(
     (check) =>
       `| ${check.theme} | \`${check.foreground}\` | \`${check.background}\` | ${check.ratio.toFixed(2)}:1 | ${check.minimum}:1 |`,
@@ -344,6 +353,12 @@ function generateDocumentation(source, validated) {
 
 Generated from \`tokens/tokens.json\`. Edit the source and run
 \`npm run tokens:generate\` to update this file.
+
+## Surface colours
+
+| CSS property | Light | Dark |
+|---|---|---|
+${surfaces.join('\n')}
 
 ## Foundation tokens
 

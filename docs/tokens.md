@@ -3,6 +3,16 @@
 Generated from `tokens/tokens.json`. Edit the source and run
 `npm run tokens:generate` to update this file.
 
+## Surface colours
+
+| CSS property | Light | Dark |
+|---|---|---|
+| `--mc-colour-surface-base` | `#f8f9fa` | `#212529` |
+| `--mc-colour-surface-low` | `#e9ecef` | `#2b3035` |
+| `--mc-colour-surface` | `#dee2e6` | `#343a40` |
+| `--mc-colour-surface-high` | `#d6dbe0` | `#3f454c` |
+| `--mc-colour-surface-highest` | `#ced4da` | `#495057` |
+
 ## Foundation tokens
 
 | Token | CSS property | Value | Purpose |

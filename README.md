@@ -6,26 +6,29 @@ memorycore.dev and other MemoryCore products.
 
 ![MemoryCore components in dark mode, with a landscape preview between colour swatches, adjustment sliders, export controls and a print queue](docs/assets/components.jpg)
 
-The library is under active development. The current package includes the
-foundation token system and the shared-component baseline required by the
-website.
+## Distribution
+
+MemoryCore distributes the private package through
+[GitHub tags](https://github.com/Downmoto/mc-design/tags).
+Use a release tag to pin a version in an application.
 
 ## Requirements
 
 - Node.js 22.17 or newer
 - npm 11 or newer
-- Svelte 5.57 or newer
+- Svelte 5.57.1 or newer within Svelte 5
 
 ## Development
 
-Install dependencies and run the verification suite:
+Install dependencies and verify the library with npm.
 
 ```sh
-npm install
+npm ci
 npm run check
 ```
 
-Common commands:
+The check covers generated tokens, formatting, Svelte and TypeScript diagnostics,
+unit tests, packaging and the production build.
 
 | Command                   | Purpose                         |
 | ------------------------- | ------------------------------- |
@@ -35,7 +38,16 @@ Common commands:
 | `npm run tokens:generate` | Regenerate token outputs        |
 | `npm test`                | Run the test suite              |
 
-## Visual regression tests
+### Workbench
+
+Run `npm run dev` and open `/design/library/` on the local server. Browse
+the catalogue or use the App page to try Studio, Gallery, Edition and Queue
+with shared theme and accent controls.
+
+SvelteKit prerenders the workbench into `build/` for deployment at
+`/design/library/`. The library builds separately from `src/lib` into `dist/`.
+
+### Visual regression tests
 
 Install Chromium with `npx playwright install chromium`, then run
 `npm run test:visual`. The suite starts a local workbench and checks neutral
@@ -48,7 +60,7 @@ with `npm run test:visual -- --update-snapshots`.
 
 ## Usage
 
-Import the shared styles once, then import the components required by the view:
+Import the shared styles once and select the components your view needs.
 
 ```svelte
 <script lang="ts">
@@ -68,13 +80,12 @@ Import the shared styles once, then import the components required by the view:
 <Button>Save changes</Button>
 ```
 
-`styles.css` includes tokens, approved fonts, and shared component styles.
+`styles.css` includes tokens, [licensed fonts](FONT-LICENSES.md), and shared component styles.
 Token-only integrations can import `@memorycore/design/tokens.css` instead.
 
 ### Themes
 
-Dark is the default theme. Use `dark`, `light`, or `system` with the theme
-helpers:
+Dark is the default theme. The theme helpers accept `dark`, `light` and `system`.
 
 ```ts
 import { initialiseTheme, setTheme } from '@memorycore/design';
@@ -88,10 +99,9 @@ setting.
 
 ### Surfaces and accents
 
-Five [surface levels](docs/tokens.md) distinguish backgrounds, groups, fields
-and overlays. See the [light palette](docs/assets/surface-palette-light.svg)
-and [dark palette](docs/assets/surface-palette-dark.svg). Keyboard focus uses a
-high-contrast outline. Forced colours retain system boundaries.
+Five [surface levels](docs/tokens.md#surface-colours) distinguish backgrounds,
+groups, fields and overlays in both themes. Keyboard focus uses a high-contrast
+outline. Forced colours retain system boundaries.
 
 Interactive colours default to neutral. `Accent` supplies a hex colour through
 Svelte context without adding a wrapper element. The nearest provider wins.
@@ -144,22 +154,22 @@ container. The nested elements continue to own their sizing and overflow:
 
 ## Components
 
-The package includes:
-
 - Actions and navigation: Button, Toggle, ActionGroup, Tabs, Menu, Disclosure,
   and Toolbar
 - Forms: TextInput, TextArea, NumericInput, Select, Checkbox, RadioGroup,
   Switch, and Slider
 - Feedback: Alert, Toast, Status, ProgressIndicator, Tooltip, Dialog, and
   EmptyState
-- Content and layout: Typography, Badge, Panel, Card, List, Table, and Sidebar
+- Content and layout: Typography, Logo, Badge, Panel, Card, List, Table and Sidebar
 - Configuration: Accent and Scrollbar
 
-Run `npm run dev` for live examples, variants, API details, token references,
-and accessibility guidance.
+For responsive navigation, compose `Sidebar` and `SidebarInset` inside
+`SidebarProvider`. Use `SidebarTrigger` to toggle the desktop sidebar or open
+the mobile dialog. The application owns route selection and persistence.
+See the [Sidebar example](https://github.com/Downmoto/mc-design/blob/main/src/routes/components/sidebar/+page.svelte).
 
 ## Tokens
 
-The canonical token source is [`tokens/tokens.json`](./tokens/tokens.json).
+The canonical token source is [`tokens/tokens.json`](https://github.com/Downmoto/mc-design/blob/main/tokens/tokens.json).
 Generated CSS, TypeScript, and documentation are committed to the repository.
 See the [token reference](./docs/tokens.md) for the complete generated list.
