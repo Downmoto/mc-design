@@ -1,7 +1,7 @@
 import { fireEvent, render, waitFor } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import TooltipExample from './fixtures/TooltipExample.svelte';
 
 describe('Tooltip', () => {
@@ -114,10 +114,6 @@ describe('Tooltip', () => {
 
   it('has no automatically detectable accessibility violations', async () => {
     const { container } = render(TooltipExample, { initialOpen: true });
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

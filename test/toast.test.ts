@@ -1,7 +1,7 @@
 import { fireEvent, render, waitFor } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import ToastExample from './fixtures/ToastExample.svelte';
 
 describe('Toast', () => {
@@ -89,10 +89,6 @@ describe('Toast', () => {
       tone: 'warning',
       withIcon: true,
     });
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

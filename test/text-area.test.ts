@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import { TextArea } from '../src/lib/index.js';
 
 describe('TextArea', () => {
@@ -119,10 +119,6 @@ describe('TextArea', () => {
       label: 'Project notes',
       required: true,
     });
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

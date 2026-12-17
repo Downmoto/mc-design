@@ -1,5 +1,6 @@
 <script lang="ts">
   import { useAccent } from '../accent-context.svelte.js';
+  import { ariaIds } from './internal/aria.js';
   import type { SwitchProps } from './switch.types.js';
 
   const generatedId = $props.id();
@@ -27,9 +28,7 @@
   let message = $derived(error || description);
   let messageId = $derived(`${controlId}-message`);
   let describedBy = $derived(
-    [ariaDescribedby, message ? messageId : undefined]
-      .filter(Boolean)
-      .join(' ') || undefined,
+    ariaIds(ariaDescribedby, message ? messageId : undefined),
   );
 </script>
 
@@ -54,7 +53,7 @@
       bind:checked
       aria-describedby={describedBy}
       aria-invalid={error ? 'true' : ariaInvalid}
-      aria-labelledby={[labelId, ariaLabelledby].filter(Boolean).join(' ')}
+      aria-labelledby={ariaIds(labelId, ariaLabelledby)}
     />
     <span class="mc-switch__track" aria-hidden="true">
       <span class="mc-switch__thumb"></span>

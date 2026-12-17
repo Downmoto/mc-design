@@ -161,18 +161,17 @@
     close,
     closeSubmenus,
     closeTree,
-    accent: undefined,
+    get accent() {
+      return accent;
+    },
     focusItem,
     registerSubmenu,
-    size: 'standard',
+    get size() {
+      return size;
+    },
   };
 
   setMenuContext(controller);
-
-  $effect(() => {
-    controller.accent = accent;
-    controller.size = size;
-  });
 
   $effect(() => {
     if (!open || !menuElement) return;

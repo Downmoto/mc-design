@@ -4,6 +4,7 @@
   import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 
   import { useAccent } from '../accent-context.svelte.js';
+  import { ariaIds } from './internal/aria.js';
   import MenuSurface from './internal/MenuSurface.svelte';
   import type { MenuPosition } from './internal/menu-position.js';
   import type { MenuController } from './menu-context.js';
@@ -51,9 +52,7 @@
   let message = $derived(error || description);
   let messageId = $derived(`${controlId}-message`);
   let describedBy = $derived(
-    [ariaDescribedby, message ? messageId : undefined]
-      .filter(Boolean)
-      .join(' ') || undefined,
+    ariaIds(ariaDescribedby, message ? messageId : undefined),
   );
 
   let nativeElement: HTMLSelectElement;

@@ -1,7 +1,7 @@
 import { fireEvent, render, waitFor } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import SidebarExample from './fixtures/SidebarExample.svelte';
 
 function mockViewport(initialMatches: boolean): (matches: boolean) => void {
@@ -172,11 +172,7 @@ describe('Sidebar', () => {
 
   it('has no automatically detectable accessibility violations', async () => {
     const { container } = render(SidebarExample);
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 
   it('has no automatically detectable mobile accessibility violations', async () => {
@@ -185,10 +181,6 @@ describe('Sidebar', () => {
     await fireEvent.click(getByRole('button', { name: 'Expand navigation' }));
     await waitFor(() => getByRole('dialog', { name: 'Primary' }));
 
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

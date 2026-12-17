@@ -159,28 +159,9 @@
   --mc-typography-code-size: var(--mc-font-size-2);
   --mc-typography-code-weight: var(--mc-font-weight-regular);
   --mc-typography-code-line-height: var(--mc-line-height-5);
-  --mc-colour-background: var(--mc-colour-surface-base-dark);
-  --mc-colour-backdrop: var(--mc-colour-grey-900);
-  --mc-colour-surface-base: var(--mc-colour-surface-base-dark);
-  --mc-colour-surface-low: var(--mc-colour-surface-low-dark);
-  --mc-colour-surface: var(--mc-colour-surface-default-dark);
-  --mc-colour-surface-high: var(--mc-colour-surface-high-dark);
-  --mc-colour-surface-highest: var(--mc-colour-surface-highest-dark);
-  --mc-colour-text-primary: var(--mc-colour-grey-100);
-  --mc-colour-text-secondary: var(--mc-colour-grey-300);
-  --mc-colour-on-interactive: var(--mc-colour-surface-base-dark);
-  --mc-colour-interactive: var(--mc-colour-grey-100);
-  --mc-colour-success: var(--mc-status-success-dark);
-  --mc-colour-warning: var(--mc-status-warning-dark);
-  --mc-colour-danger: var(--mc-status-danger-dark);
-  --mc-colour-track: var(--mc-colour-grey-500);
-  --mc-colour-field: var(--mc-colour-surface-highest-dark);
-  --mc-colour-field-inset: var(--mc-colour-surface-base-dark);
-  --mc-colour-ink-strong: var(--mc-colour-ink-light);
-  --mc-colour-choice-rest: var(--mc-colour-grey-choice-dark);
-  color-scheme: dark;
 }
 
+:root,
 [data-mc-theme='dark'],
 [data-mc-theme='system'] {
   --mc-colour-background: var(--mc-colour-surface-base-dark);
@@ -252,7 +233,6 @@
     color-scheme: light;
   }
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   :root {

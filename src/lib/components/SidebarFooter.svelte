@@ -15,12 +15,5 @@
 <style>
   .mc-sidebar-footer {
     grid-row: 3;
-    min-inline-size: 0;
-    padding: var(--mc-space-3);
-  }
-
-  :global(.mc-sidebar[data-state='collapsed'][data-collapsible='icon'])
-    .mc-sidebar-footer {
-    padding: var(--mc-space-2);
   }
 </style>

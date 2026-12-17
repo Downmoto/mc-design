@@ -1,5 +1,6 @@
 <script lang="ts">
   import { useAccent } from '../accent-context.svelte.js';
+  import { ariaIds } from './internal/aria.js';
   import type { TextInputProps } from './text-input.types.js';
 
   const generatedId = $props.id();
@@ -29,9 +30,7 @@
   let message = $derived(error || description);
   let messageId = $derived(`${inputId}-message`);
   let describedBy = $derived(
-    [ariaDescribedby, message ? messageId : undefined]
-      .filter(Boolean)
-      .join(' ') || undefined,
+    ariaIds(ariaDescribedby, message ? messageId : undefined),
   );
 </script>
 

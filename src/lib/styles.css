@@ -537,6 +537,16 @@ button.mc-button[aria-pressed='true'][data-appearance]:not(:disabled):not(
   block-size: 100%;
 }
 
+:is(.mc-sidebar-header, .mc-sidebar-footer) {
+  min-inline-size: 0;
+  padding: var(--mc-space-3);
+}
+
+.mc-sidebar[data-state='collapsed'][data-collapsible='icon']
+  :is(.mc-sidebar-header, .mc-sidebar-footer) {
+  padding: var(--mc-space-2);
+}
+
 :is(.mc-sidebar-menu-link, .mc-sidebar-menu-button) {
   display: flex;
   align-items: center;

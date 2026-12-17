@@ -1,7 +1,7 @@
 <script lang="ts">
   import PaletteIcon from 'phosphor-svelte/lib/PaletteIcon';
   import { TextInput } from '#lib/index.js';
-  import { isHexColour } from '#lib/accent-context.svelte.js';
+  import { expandHex, isHexColour } from '#lib/accent-context.svelte.js';
 
   let {
     value = $bindable(''),
@@ -14,9 +14,7 @@
   } = $props();
 
   let draft = $derived(value);
-  const expanded = $derived(
-    value.length <= 5 ? value.replace(/[\da-f]/gi, '$&$&') : value,
-  );
+  const expanded = $derived(expandHex(value));
 
   function commit(hex: string) {
     draft = hex;

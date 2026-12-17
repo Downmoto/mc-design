@@ -11,10 +11,10 @@ export interface MenuController {
   close: (restoreFocus?: boolean) => void;
   closeSubmenus: (except?: HTMLElement) => void;
   closeTree: (restoreFocus?: boolean) => void;
-  accent?: string;
+  readonly accent?: string;
   focusItem: (edge: 'first' | 'last') => void;
   registerSubmenu: (submenu: RegisteredSubmenu) => () => void;
-  size: MenuSize;
+  readonly size: MenuSize;
 }
 
 export interface MenuRadioController {

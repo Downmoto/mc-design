@@ -1,8 +1,8 @@
 import { createRawSnippet } from 'svelte';
 import { render } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import { ActionGroup } from '../src/lib/index.js';
 import ActionGroups from './fixtures/ActionGroups.svelte';
 
@@ -59,10 +59,6 @@ describe('ActionGroup', () => {
 
   it('has no automatically detectable accessibility violations', async () => {
     const { container } = render(ActionGroups);
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

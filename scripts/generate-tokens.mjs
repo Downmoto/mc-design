@@ -252,10 +252,9 @@ export function generateCss(source, validated) {
 :root {
 ${foundation}
 ${global}
-${dark}
-  color-scheme: dark;
 }
 
+:root,
 [data-mc-theme='dark'],
 [data-mc-theme='system'] {
 ${dark}
@@ -276,7 +275,6 @@ ${light
     color-scheme: light;
   }
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   :root {

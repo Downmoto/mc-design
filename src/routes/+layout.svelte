@@ -25,20 +25,20 @@
   import { isHexColour } from '#lib/accent-context.svelte.js';
   import { onMount } from 'svelte';
   import type { LayoutProps } from './$types';
-  import { catalogue } from './_components/catalogue.js';
+  import {
+    catalogue,
+    categories,
+    componentHref,
+    type CatalogueCategory,
+  } from './_components/catalogue.js';
   import '#lib/styles.css';
   import './app.css';
 
   const accentStorageKey = 'mc-workbench-accent';
   const sidebarCategoriesStorageKey = 'mc-workbench-sidebar-categories';
-  const categories = [...new Set(catalogue.map((entry) => entry.category))];
-  type CatalogueCategory = (typeof categories)[number];
-  const initialCategory = catalogue.find(
-    (entry) => page.route.id === entry.route,
-  )?.category;
-  const resolveCatalogueRoute = resolve as (
-    route: (typeof catalogue)[number]['route'],
-  ) => string;
+  const initialCategory = categories.find((category) =>
+    catalogue[category].some((entry) => entry.route === page.route.id),
+  );
 
   let { children }: LayoutProps = $props();
   let theme = $state<Theme>('dark');
@@ -72,7 +72,7 @@
     const storedCategories = readOpenCategories();
     if (storedCategories) {
       for (const category of categories) {
-        openCategories[category] = storedCategories.has(category);
+        openCategories[category] = storedCategories.includes(category);
       }
     }
     sidebarCategoriesReady = true;
@@ -106,18 +106,13 @@
     }
   }
 
-  function readOpenCategories(): Set<CatalogueCategory> | null {
+  function readOpenCategories(): unknown[] | null {
     try {
       const stored = localStorage.getItem(sidebarCategoriesStorageKey);
       if (!stored) return null;
 
       const values: unknown = JSON.parse(stored);
-      if (!Array.isArray(values)) return null;
-      return new Set(
-        values.filter((value): value is CatalogueCategory =>
-          categories.includes(value as CatalogueCategory),
-        ),
-      );
+      return Array.isArray(values) ? values : null;
     } catch {
       return null;
     }
@@ -134,10 +129,6 @@
   function selectTheme(event: Event): void {
     theme = (event.currentTarget as HTMLSelectElement).value as Theme;
     setTheme(theme);
-  }
-
-  function componentHref(route: (typeof catalogue)[number]['route']): string {
-    return `${resolveCatalogueRoute(route)}/`;
   }
 </script>
 
@@ -167,7 +158,7 @@
         <SidebarMenuItem label={category} bind:open={openCategories[category]}>
           {#snippet submenu()}
             <SidebarMenu>
-              {#each catalogue.filter((entry) => entry.category === category) as entry}
+              {#each catalogue[category] as entry}
                 <SidebarMenuItem>
                   <SidebarMenuLink
                     current={page.route.id === entry.route ? 'page' : undefined}

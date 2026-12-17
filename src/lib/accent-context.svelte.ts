@@ -10,6 +10,10 @@ export function isHexColour(value: string): boolean {
   return /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i.test(value);
 }
 
+export function expandHex(hex: string): string {
+  return hex.length <= 5 ? hex.replace(/[\da-f]/gi, '$&$&') : hex;
+}
+
 function resolver(read: AccentResolver): AccentResolver {
   const inherited = getContext<AccentResolver | undefined>(key);
   return () => {
@@ -57,7 +61,7 @@ function surfaceColour(node: Element | null, fallback: string): string {
 }
 
 export function accentColours(hex: string, surface: string) {
-  const rgb = hex.length <= 5 ? hex.replace(/[\da-f]/gi, '$&$&') : hex;
+  const rgb = expandHex(hex);
   const fill =
     rgb.length === 9
       ? composite(

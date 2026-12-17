@@ -82,8 +82,7 @@ export type MenuItemProps = NativeButtonAttributes &
     tone?: MenuItemTone;
   };
 
-export type MenuCheckboxItemProps = NativeButtonAttributes & {
-  checked?: boolean;
+type MenuChoiceProps = NativeButtonAttributes & {
   children: Snippet;
   class?: string;
   closeOnSelect?: boolean;
@@ -91,27 +90,16 @@ export type MenuCheckboxItemProps = NativeButtonAttributes & {
   shortcut?: string;
 };
 
-export type MenuRadioGroupProps = NativeDivAttributes & {
-  children: Snippet;
-  class?: string;
-  label: string;
-  value?: string;
-};
-
-export type MenuRadioItemProps = NativeButtonAttributes & {
-  children: Snippet;
-  class?: string;
-  closeOnSelect?: boolean;
-  disabled?: boolean;
-  shortcut?: string;
-  value: string;
-};
+export type MenuCheckboxItemProps = MenuChoiceProps & { checked?: boolean };
+export type MenuRadioItemProps = MenuChoiceProps & { value: string };
 
 export type MenuGroupProps = NativeDivAttributes & {
   children: Snippet;
   class?: string;
   label: string;
 };
+
+export type MenuRadioGroupProps = MenuGroupProps & { value?: string };
 
 export type MenuSeparatorProps = Omit<
   NativeDivAttributes,

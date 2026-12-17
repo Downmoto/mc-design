@@ -1,8 +1,8 @@
 import { createRawSnippet } from 'svelte';
 import { fireEvent, render, waitFor } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import { Select } from '../src/lib/index.js';
 
 const options = createRawSnippet(() => ({
@@ -191,10 +191,6 @@ describe('Select', () => {
       label: 'Theme',
       required: true,
     });
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

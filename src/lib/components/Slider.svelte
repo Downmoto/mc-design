@@ -1,5 +1,6 @@
 <script lang="ts">
   import { useAccent } from '../accent-context.svelte.js';
+  import { ariaIds } from './internal/aria.js';
   import type { SliderProps } from './slider.types.js';
 
   const generatedId = $props.id();
@@ -28,9 +29,7 @@
   let controlId = $derived(id ?? `${generatedId}-control`);
   let messageId = $derived(`${controlId}-message`);
   let describedBy = $derived(
-    [ariaDescribedby, error ? messageId : undefined]
-      .filter(Boolean)
-      .join(' ') || undefined,
+    ariaIds(ariaDescribedby, error ? messageId : undefined),
   );
   let fill = $derived(
     max === min

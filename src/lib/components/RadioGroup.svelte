@@ -1,5 +1,6 @@
 <script lang="ts">
   import { useAccent } from '../accent-context.svelte.js';
+  import { ariaIds } from './internal/aria.js';
   import type { RadioGroupProps } from './radio-group.types.js';
 
   const generatedId = $props.id();
@@ -28,9 +29,7 @@
   let message = $derived(error || description);
   let messageId = $derived(`${groupId}-message`);
   let describedBy = $derived(
-    [ariaDescribedby, message ? messageId : undefined]
-      .filter(Boolean)
-      .join(' ') || undefined,
+    ariaIds(ariaDescribedby, message ? messageId : undefined),
   );
 </script>
 
@@ -80,12 +79,10 @@
           disabled={disabled || option.disabled}
           {required}
           bind:group={value}
-          aria-describedby={[
+          aria-describedby={ariaIds(
             describedBy,
             option.description ? optionDescriptionId : undefined,
-          ]
-            .filter(Boolean)
-            .join(' ') || undefined}
+          )}
           aria-invalid={error ? 'true' : ariaInvalid}
           aria-labelledby={optionLabelId}
         />

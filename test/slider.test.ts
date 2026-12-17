@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import { Slider } from '../src/lib/index.js';
 
 describe('Slider', () => {
@@ -110,10 +110,6 @@ describe('Slider', () => {
       suffix: '%',
       value: 60,
     });
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

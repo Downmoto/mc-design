@@ -3,6 +3,7 @@
   import MinusIcon from 'phosphor-svelte/lib/MinusIcon';
 
   import { useAccent } from '../accent-context.svelte.js';
+  import { ariaIds } from './internal/aria.js';
   import type { CheckboxProps } from './checkbox.types.js';
 
   const generatedId = $props.id();
@@ -29,9 +30,7 @@
   let labelId = $derived(`${controlId}-label`);
   let messageId = $derived(`${controlId}-message`);
   let describedBy = $derived(
-    [ariaDescribedby, error ? messageId : undefined]
-      .filter(Boolean)
-      .join(' ') || undefined,
+    ariaIds(ariaDescribedby, error ? messageId : undefined),
   );
 </script>
 
@@ -56,7 +55,7 @@
       bind:indeterminate
       aria-describedby={describedBy}
       aria-invalid={error ? 'true' : ariaInvalid}
-      aria-labelledby={[labelId, ariaLabelledby].filter(Boolean).join(' ')}
+      aria-labelledby={ariaIds(labelId, ariaLabelledby)}
     />
     <span class="mc-checkbox__box" aria-hidden="true">
       <CheckIcon class="mc-checkbox__check" />

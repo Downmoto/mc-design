@@ -1,46 +1,13 @@
-import type { Snippet } from 'svelte';
-import type { HTMLAttributes } from 'svelte/elements';
+import type { ContainerProps } from './internal/container.types.js';
 
 export type CardOrientation = 'horizontal' | 'vertical';
 
-type NativeArticleAttributes = Omit<
-  HTMLAttributes<HTMLElement>,
-  'children' | 'class'
->;
-
-type NativeDivAttributes = Omit<
-  HTMLAttributes<HTMLDivElement>,
-  'children' | 'class'
->;
-
-type NativeSectionAttributes = Omit<
-  HTMLAttributes<HTMLElement>,
-  'children' | 'class'
->;
-
-export type CardProps = NativeArticleAttributes & {
-  children?: Snippet;
-  class?: string;
+export type CardProps = ContainerProps & {
   accent?: string;
   orientation?: CardOrientation;
 };
 
-export type CardContentProps = NativeDivAttributes & {
-  children?: Snippet;
-  class?: string;
-};
-
-export type CardFooterProps = NativeSectionAttributes & {
-  children?: Snippet;
-  class?: string;
-};
-
-export type CardHeaderProps = NativeSectionAttributes & {
-  children?: Snippet;
-  class?: string;
-};
-
-export type CardHeroProps = NativeDivAttributes & {
-  children?: Snippet;
-  class?: string;
-};
+export type CardContentProps = ContainerProps<HTMLDivElement>;
+export type CardFooterProps = ContainerProps;
+export type CardHeaderProps = ContainerProps;
+export type CardHeroProps = ContainerProps<HTMLDivElement>;

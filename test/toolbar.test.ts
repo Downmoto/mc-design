@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import ToolbarExample from './fixtures/ToolbarExample.svelte';
 
 describe('Toolbar', () => {
@@ -101,10 +101,6 @@ describe('Toolbar', () => {
 
   it('has no automatically detectable accessibility violations', async () => {
     const { container } = render(ToolbarExample);
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

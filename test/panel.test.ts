@@ -1,7 +1,7 @@
 import { render } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import PanelExample from './fixtures/PanelExample.svelte';
 
 describe('Panel', () => {
@@ -38,10 +38,6 @@ describe('Panel', () => {
 
   it('has no automatically detectable accessibility violations', async () => {
     const { container } = render(PanelExample);
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

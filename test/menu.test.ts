@@ -1,7 +1,7 @@
 import { fireEvent, render, waitFor } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import MenuExample from './fixtures/MenuExample.svelte';
 
 describe('Menu', () => {
@@ -196,27 +196,29 @@ describe('Menu', () => {
     expect(getByTestId('open')).toHaveTextContent('false');
   });
 
-  it('supports compact sizing and accent colour', () => {
-    const { container } = render(MenuExample, {
+  it('keeps submenu size and accent in sync with the parent', async () => {
+    const { container, rerender } = render(MenuExample, {
       accent: '#6366f1',
       size: 'compact',
     });
     const menu = container.querySelector('.mc-menu');
-    const content = container.querySelector('.mc-menu__content');
+    const [content, submenu] = container.querySelectorAll('.mc-menu__content');
 
     expect(menu).toHaveAttribute('data-size', 'compact');
     expect(menu).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
     expect(content).toHaveAttribute('data-size', 'compact');
     expect(content).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
+    expect(submenu).toHaveAttribute('data-size', 'compact');
+    expect(submenu).toHaveStyle({ '--mc-colour-interactive': '#6366f1' });
+
+    await rerender({ size: 'standard', accent: '#123456' });
+    expect(submenu).toHaveAttribute('data-size', 'standard');
+    expect(submenu).toHaveStyle({ '--mc-colour-interactive': '#123456' });
   });
 
   it('has no automatically detectable accessibility violations', async () => {
     const { container, getByRole } = render(MenuExample);
     await fireEvent.click(getByRole('button', { name: 'Actions' }));
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

@@ -1,8 +1,8 @@
 import { createRawSnippet } from 'svelte';
 import { render } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import { Typography } from '../src/lib/index.js';
 
 const content = createRawSnippet(() => ({
@@ -67,10 +67,6 @@ describe('Typography', () => {
       children: content,
       variant: 'h1',
     });
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

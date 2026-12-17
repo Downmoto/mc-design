@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import { Switch } from '../src/lib/index.js';
 
 describe('Switch', () => {
@@ -87,10 +87,6 @@ describe('Switch', () => {
       description: 'Receive a notice when processing finishes',
       label: 'Enable notifications',
     });
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

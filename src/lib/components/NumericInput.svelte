@@ -3,6 +3,7 @@
   import CaretUpIcon from 'phosphor-svelte/lib/CaretUpIcon';
 
   import { useAccent } from '../accent-context.svelte.js';
+  import { ariaIds } from './internal/aria.js';
   import type { NumericInputProps } from './numeric-input.types.js';
 
   const generatedId = $props.id();
@@ -38,14 +39,12 @@
   let prefixId = $derived(`${controlId}-prefix`);
   let suffixId = $derived(`${controlId}-suffix`);
   let describedBy = $derived(
-    [
+    ariaIds(
       ariaDescribedby,
       prefix ? prefixId : undefined,
       suffix ? suffixId : undefined,
       message ? messageId : undefined,
-    ]
-      .filter(Boolean)
-      .join(' ') || undefined,
+    ),
   );
   let stepperDisabled = $derived(disabled || readonly || step === 'any');
 

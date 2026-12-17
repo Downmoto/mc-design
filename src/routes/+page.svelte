@@ -1,7 +1,10 @@
 <script lang="ts">
-  import { resolve } from '$app/paths';
   import { Button, Typography } from '#lib/index.js';
-  import { catalogue } from './_components/catalogue.js';
+  import {
+    catalogue,
+    categories,
+    componentHref,
+  } from './_components/catalogue.js';
   import ActionGroupPreview from './_components/previews/ActionGroupPreview.svelte';
   import AlertPreview from './_components/previews/AlertPreview.svelte';
   import BadgePreview from './_components/previews/BadgePreview.svelte';
@@ -35,10 +38,6 @@
   import TooltipPreview from './_components/previews/TooltipPreview.svelte';
   import TypographyPreview from './_components/previews/TypographyPreview.svelte';
 
-  const categories = [...new Set(catalogue.map((entry) => entry.category))];
-  const resolveCatalogueRoute = resolve as (
-    route: (typeof catalogue)[number]['route'],
-  ) => string;
   const previews = {
     '/components/action-group': ActionGroupPreview,
     '/components/alert': AlertPreview,
@@ -101,7 +100,7 @@
       {category}
     </Typography>
     <div class="component-list">
-      {#each catalogue.filter((entry) => entry.category === category) as entry}
+      {#each catalogue[category] as entry}
         {@const Preview = previews[entry.route]}
         <article class="catalogue-item">
           <div class="catalogue-item__preview">
@@ -113,7 +112,7 @@
             <Button
               appearance="link"
               class="component-link"
-              href={`${resolveCatalogueRoute(entry.route)}/`}
+              href={componentHref(entry.route)}
             >
               View {entry.name.toLowerCase()}
             </Button>

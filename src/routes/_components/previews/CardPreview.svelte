@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Card, CardContent, CardHeader, Typography } from '#lib/index.js';
+  import { Card, CardContent, Typography } from '#lib/index.js';
 </script>
 
 <Card>

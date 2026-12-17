@@ -1,7 +1,7 @@
 import { fireEvent, render, waitFor } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import DialogExample from './fixtures/DialogExample.svelte';
 
 describe('Dialog', () => {
@@ -77,10 +77,6 @@ describe('Dialog', () => {
     const { container, getByRole } = render(DialogExample);
     await fireEvent.click(getByRole('button', { name: 'Open dialog' }));
 
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

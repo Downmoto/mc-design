@@ -1,6 +1,4 @@
 <script lang="ts">
-  import type { HTMLAnchorAttributes } from 'svelte/elements';
-
   import { useSidebar } from './sidebar-context.js';
   import type { SidebarMenuLinkProps } from './sidebar.types.js';
 
@@ -21,7 +19,7 @@
   function handleClick(
     event: MouseEvent & { currentTarget: HTMLAnchorElement },
   ): void {
-    (onclick as HTMLAnchorAttributes['onclick'])?.(event);
+    onclick?.(event);
     if (!event.defaultPrevented && sidebar.isMobile) sidebar.closeMobile();
   }
 </script>

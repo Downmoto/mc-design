@@ -1,7 +1,7 @@
 import { render } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import BadgeExample from './fixtures/BadgeExample.svelte';
 
 describe('Badge', () => {
@@ -36,10 +36,6 @@ describe('Badge', () => {
       tone: 'warning',
       withIcon: true,
     });
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

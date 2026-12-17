@@ -1,7 +1,7 @@
 import { render } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import ListExample from './fixtures/ListExample.svelte';
 
 describe('List', () => {
@@ -58,10 +58,6 @@ describe('List', () => {
       nested: true,
       variant: 'divided',
     });
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });

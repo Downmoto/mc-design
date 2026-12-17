@@ -6,6 +6,7 @@ import type {
   HTMLLiAttributes,
 } from 'svelte/elements';
 
+import type { ContainerProps } from './internal/container.types.js';
 import type { ButtonProps } from './button.types.js';
 
 export type SidebarCollapsible = 'icon' | 'none' | 'offcanvas';
@@ -13,21 +14,9 @@ export type SidebarSide = 'end' | 'start';
 export type SidebarState = 'collapsed' | 'expanded';
 export type SidebarVariant = 'attached' | 'floating' | 'inset';
 
-type NativeDivAttributes = Omit<
-  HTMLAttributes<HTMLDivElement>,
-  'children' | 'class'
->;
 type NativeAsideAttributes = Omit<
   HTMLAttributes<HTMLElement>,
   'aria-label' | 'children' | 'class'
->;
-type NativeSectionAttributes = Omit<
-  HTMLAttributes<HTMLElement>,
-  'children' | 'class'
->;
-type NativeListAttributes = Omit<
-  HTMLAttributes<HTMLUListElement>,
-  'children' | 'class'
 >;
 type NativeListItemAttributes = Omit<HTMLLiAttributes, 'children' | 'class'>;
 type NativeAnchorAttributes = Omit<
@@ -39,9 +28,8 @@ type NativeButtonAttributes = Omit<
   'children' | 'class' | 'type'
 >;
 
-export type SidebarProviderProps = NativeDivAttributes & {
+export type SidebarProviderProps = ContainerProps<HTMLDivElement> & {
   children: Snippet;
-  class?: string;
   mobileOpen?: boolean;
   open?: boolean;
 };
@@ -56,26 +44,18 @@ export type SidebarProps = NativeAsideAttributes & {
   variant?: SidebarVariant;
 };
 
-export type SidebarRegionProps = NativeSectionAttributes & {
-  children?: Snippet;
-  class?: string;
-};
+export type SidebarRegionProps = ContainerProps;
 
-export type SidebarContentProps = NativeDivAttributes & {
-  children?: Snippet;
-  class?: string;
-};
+export type SidebarContentProps = ContainerProps<HTMLDivElement>;
 
-export type SidebarGroupProps = NativeSectionAttributes & {
+export type SidebarGroupProps = ContainerProps & {
   action?: Snippet;
   children: Snippet;
-  class?: string;
   label?: string;
 };
 
-export type SidebarMenuProps = NativeListAttributes & {
+export type SidebarMenuProps = ContainerProps<HTMLUListElement> & {
   children: Snippet;
-  class?: string;
 };
 
 type SidebarMenuItemBaseProps = NativeListItemAttributes & {
@@ -132,7 +112,6 @@ export type SidebarTriggerProps = Omit<
   class?: string;
 };
 
-export type SidebarInsetProps = NativeDivAttributes & {
+export type SidebarInsetProps = ContainerProps<HTMLDivElement> & {
   children: Snippet;
-  class?: string;
 };

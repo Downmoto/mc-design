@@ -1,9 +1,9 @@
 // @ts-expect-error Node types are not a package dependency.
 import { readFileSync } from 'node:fs';
 import { fireEvent, render } from '@testing-library/svelte';
-import axe from 'axe-core';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { expectNoAxeViolations } from './accessibility.js';
 import ControlledToggle from './fixtures/ControlledToggle.svelte';
 import ToggleExample from './fixtures/ToggleExample.svelte';
 
@@ -111,10 +111,6 @@ describe('Toggle', () => {
 
   it('has no automatically detectable accessibility violations', async () => {
     const { container } = render(ToggleExample);
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-
-    expect(results.violations).toEqual([]);
+    await expectNoAxeViolations(container);
   });
 });
