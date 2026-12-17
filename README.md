@@ -4,6 +4,8 @@
 design tokens, theme utilities, and accessible interface components for
 memorycore.dev and other MemoryCore products.
 
+![MemoryCore components in dark mode, with a landscape preview between colour swatches, adjustment sliders, export controls and a print queue](docs/assets/components.jpg)
+
 The library is under active development. The current package includes the
 foundation token system and the shared-component baseline required by the
 website.
